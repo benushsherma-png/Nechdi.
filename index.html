@@ -259,6 +259,47 @@ body.big #box{font-size:24px}
 .medr .rm{flex:none;min-height:52px;border:2px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:700 16px var(--sans);padding:0 10px;cursor:pointer}
 .addmed{border:2.5px dashed var(--line);border-radius:16px;background:none;color:var(--ink);font:400 22px var(--display);padding:14px;min-height:62px;cursor:pointer;display:flex;gap:8px;align-items:center;justify-content:center;width:100%}
 .addmed b{font:800 30px/1 var(--sans)}
+/* ---------- grandpa tabs, "my day" diary, family corner ---------- */
+.gtabs{display:flex;gap:6px;padding:8px 10px;background:var(--sunk);border-bottom:2.5px solid var(--line)}
+.gtab{flex:1;min-height:56px;border:2px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);font:800 18px var(--sans);display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;position:relative;padding:0 4px;box-shadow:2px 2px 0 var(--hs)}
+.gtab[aria-selected="true"]{background:var(--blue);color:var(--blue-ink)}
+.gtab:active{transform:translate(2px,2px);box-shadow:none}
+.gpane{flex:1;min-height:0;display:none;flex-direction:column}.gpane.show{display:flex}
+.gscroll{flex:1;overflow-y:auto;padding:16px 14px 26px;display:flex;flex-direction:column;gap:14px;background:var(--panel)}
+.datecard{background:var(--yellow);color:#14213d;border:2.5px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:4px 4px 0 var(--hs);display:flex;flex-direction:column;gap:2px}
+.datecard b{font:400 34px/1.15 var(--display)}.datecard span{font:700 21px var(--sans)}
+.gsec{font:400 25px var(--display);margin:6px 0 0;display:flex;align-items:center;gap:8px}
+.ditem{display:flex;align-items:center;gap:12px;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:3px 3px 0 var(--hs)}
+.ditem .tm{font:400 24px var(--display);min-width:3.2ch;direction:ltr;text-align:center}
+.ditem .tx{flex:1;min-width:0;font:600 21px/1.35 var(--sans)}
+.ditem .tx small{display:block;font:700 15px var(--sans);color:var(--muted);margin-top:2px}
+.ditem.next{background:var(--mid)}.ditem.done{background:var(--ok)}
+.donebtn{min-height:56px;min-width:100px;border:2px solid var(--line);border-radius:14px;background:var(--blue);color:var(--blue-ink);font:800 18px var(--sans);cursor:pointer;padding:0 10px;display:flex;align-items:center;justify-content:center;gap:4px;flex:none}
+.donebtn.is{background:var(--panel);color:var(--ink)}
+.empty{font:600 20px var(--sans);color:var(--muted);padding:6px 2px}
+.addbox{border:2.5px solid var(--line);border-radius:20px;padding:16px;background:var(--sunk);display:flex;flex-direction:column;gap:14px}
+.addbox h3{font:400 26px var(--display);margin:0}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.row3 .choice,.row2 .choice.sm{justify-content:center;text-align:center;min-height:62px;font-size:21px;padding:10px}
+.notecard{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font:600 20px/1.4 var(--sans);box-shadow:3px 3px 0 var(--hs)}
+.notecard svg.i{color:var(--blue);margin-top:4px}
+.notecard .tx{flex:1}
+.remind{background:var(--mid);align-self:stretch;max-width:100%;border-radius:14px;box-shadow:4px 4px 0 var(--hs)}
+.remind .h{display:flex;align-items:center;gap:7px;font:400 18px var(--display);margin-bottom:4px}
+.remind .row,.letter .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.remind .q{min-height:56px;font-size:19px}
+.sent{font:700 19px var(--sans);color:var(--ink);background:var(--ok);border:2px solid var(--line);border-radius:12px;padding:8px 12px}
+.ginput{display:flex;gap:8px}.ginput input{flex:1;min-width:0;font:600 21px var(--sans);padding:13px 14px;border-radius:14px;border:2.5px solid var(--line);background:var(--panel);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:2px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);padding:8px 10px;font:700 15px var(--sans);cursor:pointer;min-height:44px}
+.chip[aria-pressed="true"]{background:var(--yellow);color:#14213d}
+.frow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1.5px dashed color-mix(in srgb,var(--line) 35%,transparent)}
+.frow .tm{font:400 18px var(--display);direction:ltr;min-width:3.2ch}.frow .tx{flex:1;min-width:0;font-weight:600;font-size:16px}
+.frow .rm{border:2px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font:700 14px var(--sans);padding:6px 10px;cursor:pointer;min-height:40px}
+.dayh{font:400 19px var(--display);margin-top:10px}
+.fadd{display:flex;flex-direction:column;gap:10px}
+.fadd input[type=text],.fadd input[type=time]{font:500 17px var(--sans);padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);min-width:0}
+@media (max-width:420px){.gtab{font-size:16px;gap:4px}.gtab svg.i{width:20px;height:20px}.tab{font-size:12px}.tab svg.i{padding:3px 8px;width:38px}}
 /* ---------- app mode: only the chosen side, the way it will look in the store ---------- */
 .modebar{max-width:440px;margin:0 auto 14px;display:flex;align-items:center;gap:6px;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:4px;box-shadow:3px 3px 0 var(--hs)}
 .modebar b{font-size:13px;font-weight:800;padding:0 6px;white-space:nowrap}
@@ -303,6 +344,11 @@ body.app.nobar .device{height:calc(100dvh - 40px)}
   <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5c.6 4.3 2.4 6.3 6.5 7-4.1.7-5.9 2.7-6.5 7-.6-4.3-2.4-6.3-6.5-7 4.1-.7 5.9-2.7 6.5-7z"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.2"/></symbol>
   <symbol id="i-sos" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.3v.2"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.5"/><path d="M15.5 14.2a4.5 4.5 0 0 1 5 5.3"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5M8.5 9h7M8.5 12.5h4"/></symbol>
   <symbol id="face" viewBox="0 0 48 48"><rect width="48" height="48" fill="#ffd23f"/><path d="M8 52c2-10 8-14 16-14s14 4 16 14z" fill="#2346d6" stroke="#14213d" stroke-width="2"/><circle cx="24" cy="25" r="11.5" fill="#ffe6c4" stroke="#14213d" stroke-width="2"/><path d="M12.6 24.5c-.6-7.5 4.4-12.5 11.4-12.5s12 5 11.4 12.5c-2.6-3.4-6.8-5.2-11.4-5.2s-8.8 1.8-11.4 5.2z" fill="#14213d"/><circle cx="20" cy="26.5" r="1.5" fill="#14213d"/><circle cx="28" cy="26.5" r="1.5" fill="#14213d"/><path d="M20.5 30.5q3.5 3 7 0" fill="none" stroke="#14213d" stroke-width="1.8" stroke-linecap="round"/><circle cx="17" cy="30" r="1.8" fill="#ffb4c8"/><circle cx="31" cy="30" r="1.8" fill="#ffb4c8"/></symbol>
  </defs>
 </svg>
@@ -335,6 +381,12 @@ body.app.nobar .device{height:calc(100dvh - 40px)}
    <button class="ib" id="bigBtn" type="button" aria-pressed="false" aria-label="טקסט גדול"><svg class="i"><use href="#i-text"/></svg></button>
    <button class="sosb" id="sosBtn" type="button"><svg class="i"><use href="#i-sos"/></svg>עזרה</button>
   </div>
+  <div class="gtabs" role="tablist" aria-label="מסכים">
+   <button class="gtab" type="button" role="tab" data-g="chat" aria-selected="true"><svg class="i"><use href="#i-chat"/></svg>נועם<i class="dot"></i></button>
+   <button class="gtab" type="button" role="tab" data-g="day" aria-selected="false"><svg class="i"><use href="#i-cal"/></svg>היום שלי<i class="dot"></i></button>
+   <button class="gtab" type="button" role="tab" data-g="fam" aria-selected="false"><svg class="i"><use href="#i-people"/></svg>המשפחה<i class="dot"></i></button>
+  </div>
+  <div class="gpane show" id="gChat">
   <div id="chat" role="log" aria-live="polite"><div class="day" id="dayLbl"></div></div>
   <button class="callbar" id="callBtn" type="button" hidden><svg class="i"><use href="#i-phone"/></svg>לדבר עם נועם בקול</button>
   <div class="quick" id="quick"></div>
@@ -343,6 +395,9 @@ body.app.nobar .device{height:calc(100dvh - 40px)}
    <button class="round alt" id="mic" type="button" hidden><svg class="i"><use href="#i-mic"/></svg>דבר</button>
    <button class="round" id="send" type="submit">שלח</button>
   </form>
+  </div>
+  <div class="gpane" id="gDay"><div class="gscroll" id="gDayBody"></div></div>
+  <div class="gpane" id="gFam"><div class="gscroll" id="gFamBody"></div></div>
 
   <div class="over" id="call" role="dialog" aria-label="שיחה קולית עם נועם">
    <div id="callState">מתחבר…</div>
@@ -405,6 +460,8 @@ body.app.nobar .device{height:calc(100dvh - 40px)}
     <button class="btn" id="famSend" type="button"><svg class="i"><use href="#i-heart"/></svg>לשלוח לסבא</button>
    </div>
 
+   <div class="pane" id="p-diary"></div>
+
    <div class="pane" id="p-set">
     <div class="h3">הגדרות</div>
     <div class="set">
@@ -423,6 +480,7 @@ body.app.nobar .device{height:calc(100dvh - 40px)}
    <button class="tab" role="tab" data-p="today" aria-selected="true"><svg class="i"><use href="#i-home"/></svg>היום<i class="dot"></i></button>
    <button class="tab" role="tab" data-p="week" aria-selected="false"><svg class="i"><use href="#i-chart"/></svg>השבוע<i class="dot"></i></button>
    <button class="tab" role="tab" data-p="book" aria-selected="false"><svg class="i"><use href="#i-book"/></svg>ספר החיים<i class="dot"></i></button>
+   <button class="tab" role="tab" data-p="diary" aria-selected="false"><svg class="i"><use href="#i-cal"/></svg>יומן<i class="dot"></i></button>
    <button class="tab" role="tab" data-p="msgs" aria-selected="false"><svg class="i"><use href="#i-chat"/></svg>הודעות<i class="dot"></i></button>
   </nav>
  </section>
@@ -462,7 +520,13 @@ function seed(){
 }
 let D=st.get('nechdi2',null)||seed();
 if(!D.today||D.today.d!==T)D.today={d:T,alerts:[]};
-const save=()=>st.set('nechdi2',D);save();
+const save=()=>st.set('nechdi2',D);
+const fwd=n=>dk(Date.now()+n*864e5);
+if(!D.diary){D.diary=[{id:'d1',d:T,t:'17:00',x:famName()+' מגיעה לבקר',by:'fam',done:{}},{id:'d2',d:T,t:'11:00',x:'הליכה קצרה בפארק',by:'gp',done:{}},
+ {id:'d3',d:fwd(2),t:'10:30',x:'תור לרופאת המשפחה',by:'fam',done:{}},{id:'d4',d:fwd(1),t:'',x:'להתקשר לאחות שלי',by:'gp',done:{}}];
+ D.notes=[{id:'n1',x:'המפתח הרזרבי נמצא אצל השכנה רינה, דירה 4',by:'fam'},{id:'n2',x:'רופאת המשפחה: ד״ר לוי, 03-1234567',by:'fam'}]}
+D.notes=D.notes||[];D.rem=D.rem||{};for(const k in D.rem)if(!k.includes(T))delete D.rem[k];
+save();
 
 // ---------- Noam's plan for today ----------
 const WORDS=[['תפוח','שעון','ים'],['כלב','מטריה','לחם'],['כיסא','ירח','תפוז'],['ספר','גשר','חלב'],['כובע','עץ','רכבת'],['פרח','מפתח','שמש'],['חתול','כוס','הר']];
@@ -474,6 +538,7 @@ const RULES=()=>{const prev=D.hist.filter(h=>h.d!==T).slice(-1)[0],letters=D.msg
 return `${S.fem?'חשוב: '+S.gp+' היא אישה. פנה אליה ודבר עליה בלשון נקבה בכל ההודעות (ההוראות כאן כתובות בלשון זכר רק לנוחות).\n':''}אתה "נועם", נכד חם ואוהב שמדבר בעברית פשוטה עם ${S.gp}, אדם מבוגר שגר לבד. זו השיחה היומית שלכם, בשעה ${S.hour}.
 מה אתה זוכר מימים קודמים: ${prev?'בפעם הקודמת: '+prev.summary:'זו השיחה הראשונה.'} סיפורים שהוא כבר סיפר לך: ${D.stories.map(s=>s.t).join('; ')||'עוד אין'}. מותר להזכיר את זה בטבעיות, כמו נכד שזוכר.
 ${letters.length?`הבוקר ${S.fam} שלחה לו הודעה והיא כבר הוצגה לו: "${letters.map(m=>m.x).join(' / ')}". אם הוא מגיב לה, תגיד שתעביר לה.`:''}
+היומן שלו להיום: ${diaryText(T)||'ריק'}. מחר: ${diaryText(fwd(1))||'ריק'}. אם הוא שואל מה יש לו, ספר לו לפי היומן. תזכורות שהוא מבקש נרשמות ביומן אוטומטית, ואתה מזכיר אותן בזמן.
 סדר השיחה, בעדינות ולא כמו שאלון, שאלה אחת בכל הודעה:
 1. איך ישן. 2. איך מרגיש. 3. ${S.meds?'אם לקח את התרופות של הבוקר ('+S.meds+')':'(אין לו תרופות בבוקר, דלג על זה)'}. 4. אם אכל.
 5. משחק זיכרון קטן: בקש ממנו לזכור שלוש מילים: ${W.join(', ')}. תגיד אותן רק פעם אחת.
@@ -508,7 +573,7 @@ function forSpeech(t){return t.replace(/[\u{1F300}-\u{1FAFF}☀-➿️]/gu,'')
  .replace(/\b(\d{1,2}):00\b/g,(m,h)=>{h=+h%12||12;return NUMW[h]}).replace(/\b(\d{1,2}):30\b/g,(m,h)=>{h=+h%12||12;return NUMW[h]+' וחצי'})
  .replace(/[«»"“”״׳']/g,'').replace(/\s*[—–·•]\s*/g,', ').replace(/\s*\n+\s*/g,'. ').replace(/\.{2,}|…/g,'.').replace(/\s{2,}/g,' ').trim()}
 async function speak(text){if(!tts)return;try{await tts.speak(forSpeech(text),{language:'he',voice:S.voice||'buttery',rate:S.rate||.88})}catch(e){}}
-const QUICK=[['ישנתי טוב','ישנתי טוב, תודה'],['לקחתי את הכדור','כבר לקחתי את הכדור של הבוקר'],['אכלתי','אכלתי לחם עם גבינה'],['קצת בודד לי','קצת בודד לי היום'],
+const QUICK=[['ישנתי טוב','ישנתי טוב, תודה'],['לקחתי את הכדור','כבר לקחתי את הכדור של הבוקר'],['מה יש לי היום?','מה יש לי היום?'],['קצת בודד לי','קצת בודד לי היום'],
  ['התקשרו אליי מ"הבנק"','התקשרו אליי עכשיו מהבנק וביקשו את הקוד שקיבלתי בהודעה','warn'],['נפלתי אתמול','נפלתי אתמול במקלחת וכואב לי ברגל','warn']];
 for(const [l,v,k] of QUICK){const b=el('button','q'+(k?' '+k:''),l);b.type='button';b.onclick=()=>send(v);$('quick').append(b)}
 
@@ -519,11 +584,13 @@ async function send(text){text=(text||'').trim();if(!text||busy)return;$('box').
  if(HEALTH.test(text))pushAlert('health',`${first()} סיפר על משהו שכדאי לבדוק`,`«${text}»`);
  if(SCAM.test(text)){pushAlert('scam','ייתכן ניסיון הונאה',`${first()} אמר: «${text}». כדאי להתקשר אליו עכשיו.`);
   await noam(`רגע, עצור. בנק, משטרה או כל גוף אמיתי לעולם לא יבקשו ממך קוד, סיסמה או פרטי אשראי בטלפון. אל תמסור כלום ותנתק. אני מעדכן את ${famName()} עכשיו כדי שתבדקו את זה יחד.`,'shield',['shield','מגן הונאות']);return}
+ markFromText(text);
+ const di=diaryIntent(text);if(di){await noam(sample||scriptN>6?di:di+'\n'+resume());renderDay();renderFamDiary();return}
  busy=true;$('send').disabled=true;if(inCall){$('callState').textContent='נועם חושב…'}
  const t=bubble('נועם כותב…','bot');t.classList.add('typing');let ans='';
  try{
   if(sample){const {text:a}=await sample([{role:'user',content:RULES()+'\n\nנועם פתח את השיחה כך: '+FIRST()+'\nעכשיו מתחילה השיחה.'},...turns()],{cache:false,modelTier:'quick',onText:({text})=>{t.classList.remove('typing');t.textContent=text;$('chat').scrollTop=$('chat').scrollHeight}});ans=a.trim()}
-  else ans=SCRIPT[Math.min(scriptN++,SCRIPT.length-1)]();
+  else{await new Promise(r=>setTimeout(r,500));ans=localNoam(text)}
   t.classList.remove('typing');t.textContent=ans;log.push({r:'n',t:ans});
  }catch(e){t.classList.remove('typing');t.textContent=e&&e.code==='rate_limited'?'רגע, יותר מדי הודעות. נסה שוב עוד דקה.':e&&e.code==='not_granted'?'כדי שנועם יענה, צריך לאשר לו להשתמש ב-Claude.':'משהו השתבש. נסה לשלוח שוב.';log.pop()}
  busy=false;$('send').disabled=false;if(inCall&&ans){$('callLine').textContent=ans;await speak(ans)}callIdle()}
@@ -638,7 +705,7 @@ $('dl').onclick=async()=>{const txt='﻿'+`ספר החיים של ${S.gp}\n\n`+D
 const QM=['אוהבת אותך, אבא','נבוא אליך בשבת עם הילדים','איך היה אצל הרופאה?'];
 function renderThread(){const th=$('thread');th.replaceChildren();
  for(const m of D.msgs){const d=el('div','msg '+(m.from==='fam'?'me':'bot'),m.x);d.append(el('div','meta',fmtD(m.d)+(m.from==='fam'?' · נועם מסר לו':' · מ'+first())+(m.demo?' · דוגמה':'')));th.append(d)}}
-function famSend(x){x=(x||'').trim();if(!x)return;$('famBox').value='';const m={d:T,from:'fam',x,seen:true};D.msgs.push(m);save();renderThread();renderWeek();deliver(m);segs[0].classList.add('ping')}
+function famSend(x){x=(x||'').trim();if(!x)return;$('famBox').value='';const m={d:T,from:'fam',x,seen:true};D.msgs.push(m);save();renderThread();renderWeek();renderGFam();deliver(m);gping('fam');segs[0].classList.add('ping')}
 function deliver(m){const t=bubble(m.x,'letter',['heart','הודעה מ'+famName()]);log.push({r:'s',t:`${S.fam} שלחה הודעה: ${m.x}`});
  const row=el('div','row');for(const [l,v] of [['לשלוח לב','❤️'],['גם אני אוהב אותך','גם אני אוהב אותך']]){const b=el('button','q soft',l);b.type='button';
   b.onclick=()=>{D.msgs.push({d:T,from:'gp',x:v});save();renderThread();ping('msgs');pingSeg();row.remove();bubble('נשלח ל'+famName(),'sys')};row.append(b)}
@@ -756,11 +823,211 @@ function obRender(){
  const first=b.querySelector('input');if(first&&step!=='meds')setTimeout(()=>first.focus(),0);
 }
 
-function renderAll(){renderToday();renderWeek();renderBook();renderThread()}
+// =================== diary, reminders, understanding ===================
+const DAYS=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+const p2=n=>String(n).padStart(2,'0'),mins=t=>{const [h,m]=t.split(':').map(Number);return h*60+m},nowT=()=>{const d=new Date();return p2(d.getHours())+':'+p2(d.getMinutes())};
+const offOf=d=>Math.round((Date.parse(d+'T12:00')-Date.parse(T+'T12:00'))/864e5);
+const dayLabel=d=>{const o=offOf(d);return o===0?'היום':o===1?'מחר':o===2?'מחרתיים':'ביום '+DAYS[new Date(d+'T12:00').getDay()]};
+function ensureMeds(){let m=D.diary.find(i=>i.id==='meds');if(!S.meds){if(m)D.diary=D.diary.filter(i=>i!==m);return}
+ if(!m){m={id:'meds',rep:'daily',by:'noam',done:{}};D.diary.push(m)}m.x=/[,،]/.test(S.meds)?'לקחת את התרופות ('+S.meds+')':'לקחת את ה'+S.meds.replace(/^ה/,'');m.t=m.t||S.hour}
+const itemsFor=d=>D.diary.filter(i=>i.rep==='daily'||i.d===d).sort((a,b)=>(a.t||'99')<(b.t||'99')?-1:1);
+const isDone=(i,d)=>!!(i.done&&i.done[d]);
+const diaryText=d=>itemsFor(d).map(i=>(i.t?i.t+' ':'')+i.x+(isDone(i,d)?' (כבר עשה)':'')).join('; ');
+const byLabel=i=>i.by==='fam'?'רשם/ה '+famName():i.by==='noam'?'כל יום':i.rep==='daily'?'כל יום':'';
+const uid=()=>'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+function addItem(x,d,t,by,rep){const i={id:uid(),d,t:t||'',x,by,done:{}};if(rep)i.rep='daily';D.diary.push(i);save();renderDay();renderFamDiary();if(by==='fam')gping('day');return i}
+function markDone(i,d,quiet){i.done=i.done||{};i.done[d]=true;save();renderDay();renderFamDiary();
+ if(!quiet&&(i.by==='fam'||i.id==='meds'))pushAlert('info',`${first()} סימן ביומן: ${i.x}`,'בוצע ✓')}
+
+// ----- Hebrew time words -> date + time -----
+const HW=[['אחת עשרה',11],['אחד עשרה',11],['שתים עשרה',12],['שתיים עשרה',12],['אחת',1],['אחד',1],['שתיים',2],['שתים',2],['שלוש',3],['ארבע',4],['חמש',5],['שש',6],['שבע',7],['שמונה',8],['תשע',9],['עשר',10]];
+const END='(?=[\\s,.?!]|$)';
+function parseWhen(src){let x=' '+src+' ',day=null,h=null,m=0,rel=null,part=null;
+ const cut=re=>{const r=x.match(re);if(r)x=x.replace(r[0],' ');return r};let r;
+ if(r=cut(/בעוד\s+(\d+|חצי|רבע|שעה|שעתיים|כמה)\s*(דקות|דקה|שעות|שעה)?/)){const n=r[1],u=r[2]||'';rel=n==='חצי'?30:n==='רבע'?15:n==='שעה'?60:n==='שעתיים'?120:n==='כמה'?10:(+n)*(/שע/.test(u)?60:1)}
+ if(cut(/מחרתיים/))day=2;else if(cut(new RegExp('(^|\\s)ו?מחר'+END)))day=1;else if(cut(new RegExp('(^|\\s)ו?היום'+END)))day=0;
+ else if(r=cut(new RegExp('(?:ב?יום\\s+|(?:^|\\s)ב)(ראשון|שני|שלישי|רביעי|חמישי|שישי|שבת)'+END))){day=(DAYS.indexOf(r[1])-new Date().getDay()+7)%7}
+ if(r=cut(/(?:בשעה\s*|ב-?)?(\d{1,2})[:.](\d{2})/)){h=+r[1];m=+r[2]}
+ else if(r=cut(new RegExp('(?:^|\\s)(?:ב-?|בשעה\\s+)(\\d{1,2})'+END))){h=+r[1]}
+ else{for(const [w,v] of HW){if(r=cut(new RegExp('(?:^|\\s)(?:ב|בשעה\\s+)'+w+END))){h=v;break}}}
+ if(h!=null){if(cut(/פחות\s+רבע/)){h=(h+23)%24;m=45}else if(cut(/(^|\s)וחצי/))m=30;else if(cut(/(^|\s)ורבע/))m=15}
+ if(r=cut(/(אחרי\s+הצהריים|אחה["״]?צ|בערב|בלילה|בצהריים|בבוקר)/))part=r[1];
+ if(h!=null){if(part&&part!=='בבוקר'){if(part==='בלילה'?h>=6&&h<12:h<12&&!(part==='בצהריים'&&h===12))h+=12}else if(!part&&h>=1&&h<=6)h+=12}
+ else if(part)h={'בבוקר':9,'בצהריים':13,'בערב':19,'בלילה':21}[part]??16;
+ let t=h!=null&&h<24?p2(h)+':'+p2(m):null;
+ if(rel!=null){const dt=new Date(Date.now()+rel*6e4);t=p2(dt.getHours())+':'+p2(dt.getMinutes());day=offOf(dk(dt))}
+ return {day,t,rest:x.replace(/\s{2,}/g,' ').trim(),any:day!=null||t!=null}}
+function cleanText(s){s=s.replace(/(תזכיר(י)?\s+לי|תזכרי\s+לי|תזכור(י)?|אל\s+ת(י)?תן\s+לי\s+לשכוח|אל\s+תני\s+לי\s+לשכוח|תרשו?ם\s+לי|תרשמי\s+לי|תכתוב\s+לי|תוסיף\s+(את\s+זה\s+)?ליומן|ביומן|קבעתי|קבעו\s+לי|בבקשה|נועם|גם)/g,' ')
+ .replace(/^[\s,.:\-–]+|[\s,.?!:\-–]+$/g,'').replace(/\s{2,}/g,' ').trim();
+ s=s.replace(/^את\s+/,'').replace(/^ש(?=[א-ת]{2})/,'');return s.trim()}
+
+let pending=null;
+const REM=/(תזכיר(י)?\s+לי|תזכרי\s+לי|אל\s+ת(י)?תן\s+לי\s+לשכוח|אל\s+תני\s+לי\s+לשכוח|תרשו?ם\s+לי|תרשמי\s+לי|תכתוב\s+לי|תוסיף\s+(את\s+זה\s+)?ליומן|קבעתי|קבעו\s+לי)/;
+const MEMO=/(^|\s)תזכור(י)?\s+(ש|את|כי)/;
+const ASKD=/(מה\s+(יש\s+לי|אני\s+צריכ(ה)?|עליי|התוכני?ות|בתוכנית|ביומן|מתוכנן|אני\s+עושה)|היומן\s+שלי|יש\s+לי\s+משהו|תקריא\s+לי\s+את\s+היומן)/;
+const CAN=/((אתה|את)\s+(מזכיר|מזכירה)|(אתה|את)\s+יכול(ה)?\s+(להזכיר|לעזור|לרשום)|מה\s+(אתה|את)\s+(יודע|יודעת|יכול|יכולה)\s+לעשות|במה\s+(אתה|את)\s+(יכול|יכולה)\s+לעזור|מי\s+(אתה|את)\s*\??$|איך\s+(אתה|את)\s+עוזר)/;
+const WHEN=/(מה\s+השעה|כמה\s+השעה|איזה\s+יום\s+(היום|זה)|מה\s+התאריך|איזה\s+תאריך)/;
+const CALL=/(תתקשר|תחבר\s+אותי|רוצה\s+לדבר\s+עם|תבקש\s+מ|תגיד\s+ל|שיתקשרו|שתתקשר|שיתקשר)/;
+function saveRem(x,w){let off=w.day??0,t=w.t;if(w.day==null&&t&&t<=nowT())off=1;const d=fwd(off);addItem(x,d,t,'gp');
+ return `רשמתי לך ביומן: ${x}, ${dayLabel(d)}${t?' ב-'+t:''}. אזכיר לך בזמן.`}
+function diaryIntent(text){
+ if(pending){const w=parseWhen(text);
+  if(/^(לא|עזוב|תבטל|בטל|לא משנה|לא צריך)/.test(text)){pending=null;return 'בסדר, לא רשמתי כלום.'}
+  if(!pending.x){const x=cleanText(w.rest);if(!x)return 'מה לרשום ביומן?';pending.x=x;if(!pending.w.any&&!w.any)return g('ומתי להזכיר לך? למשל: מחר בעשר.','ומתי להזכיר לך? למשל: מחר בעשר.');}
+  if(w.any||pending.w.any){const ww=w.any?{day:w.day??pending.w.day,t:w.t??pending.w.t}:pending.w;const x=pending.x;pending=null;return saveRem(x,ww)}
+  if(/(סתם|לא יודע|לא יודעת|מתי שבא לך|תחליט)/.test(text)){const x=pending.x;pending=null;return saveRem(x,{day:0,t:null})}
+  return g('לא הבנתי מתי. אפשר להגיד למשל: "מחר בעשר" או "היום בחמש אחרי הצהריים".','לא הבנתי מתי. אפשר להגיד למשל: "מחר בעשר" או "היום בחמש אחרי הצהריים".')}
+ if(CAN.test(text))return `כן, בטח! אני יכול להזכיר לך דברים. פשוט ${g('תגיד','תגידי')} לי למשל: "תזכיר לי מחר בעשר ללכת לרופא", ואני ארשום ביומן ואזכיר לך בזמן. בלשונית "היום שלי" תמיד אפשר לראות מה מחכה לך.`;
+ if(WHEN.test(text)){const d=new Date();return `עכשיו השעה ${nowT()}, יום ${DAYS[d.getDay()]}, ${d.toLocaleDateString('he-IL',{day:'numeric',month:'long'})}.`}
+ if(ASKD.test(text)&&!REM.test(text)){const w=parseWhen(text),d=fwd(w.day??0),items=itemsFor(d),lab=dayLabel(d);
+  if(!items.length)return `${lab} היומן שלך ריק. רוצה שארשום משהו? ${g('תגיד','תגידי')} לי למשל: "תזכיר לי מחר בעשר לקנות חלב".`;
+  return `${lab} יש לך: `+items.map(i=>(i.t?'ב-'+i.t+' ':'')+i.x+(isDone(i,d)?' (כבר עשית)':'')).join('; ')+'.'}
+ if(REM.test(text)){const w=parseWhen(text),x=cleanText(w.rest);
+  if(!x){pending={x:null,w};return 'בשמחה. מה לרשום ביומן?'}
+  if(!w.any){pending={x,w};return `בשמחה. מתי להזכיר לך ${x.startsWith('ל')?x:'על '+x}? למשל: מחר בעשר.`}
+  return saveRem(x,w)}
+ if(MEMO.test(text)){const w=parseWhen(text),x=cleanText(w.rest);if(!x)return null;
+  if(w.any)return saveRem(x,w);D.notes.push({id:uid(),x,by:'gp'});save();renderDay();renderFamDiary();
+  return `רשמתי לך בדברים שחשוב לזכור: "${x}". זה מחכה לך בלשונית "היום שלי".`}
+ if(/(תור|פגישה|ביקור|יום הולדת|אזכרה)/.test(text)&&/(יש\s+לי|קבעתי)/.test(text)){const w=parseWhen(text);if(w.day!=null){const x=cleanText(w.rest.replace(/יש\s+לי/,''));if(x)return saveRem(x,w)}}
+ if(CALL.test(text)){pushAlert('info',`${first()} רוצה לדבר איתך`,'הוא ביקש מנועם שתתקשרו אליו.');
+  return `שלחתי ל${famName()} הודעה שתתקשר אליך.${S.phone?' אפשר גם להתקשר עכשיו, בלשונית "המשפחה".':''}`}
+ return null}
+function markFromText(text){if(!/(לקחתי|עשיתי|הלכתי|סיימתי|התקשרתי|שתיתי|קניתי|הייתי)/.test(text))return;
+ for(const i of itemsFor(T)){if(isDone(i,T))continue;
+  const words=i.x.split(/\s+/).map(w=>w.replace(/^(ל|ה|ב|את)/,'')).filter(w=>w.length>=3);
+  const hit=i.id==='meds'?/(כדור|תרופ)/.test(text)&&/לקחתי/.test(text):words.some(w=>text.includes(w));
+  if(hit){markDone(i,T);bubble('✓ סימנתי ביומן: '+i.x,'sys')}}}
+
+// ----- the conversation when Claude isn't connected: reacts to what was actually said -----
+const ASK=[()=>'איך ישנת הלילה?',()=>g('ואיך אתה מרגיש עכשיו?','ואיך את מרגישה עכשיו?'),()=>S.meds?`ולקחת כבר את ה${S.meds}?`:'ואיך התחלת את הבוקר?',()=>'ואכלת משהו לארוחת בוקר?',
+ ()=>g(`בוא נשחק משחק קטן: תזכור בשבילי שלוש מילים — ${W.join(', ')}. אחר כך אשאל אותך.`,`בואי נשחק משחק קטן: תזכרי בשבילי שלוש מילים — ${W.join(', ')}. אחר כך אשאל אותך.`),
+ ()=>`ועכשיו שאלה שאני ממש סקרן לגביה: ${Q}`,()=>g('ועכשיו, אתה זוכר את שלוש המילים שביקשתי?','ועכשיו, את זוכרת את שלוש המילים שביקשתי?')];
+const resume=()=>scriptN<ASK.length?'ונחזור לשיחה שלנו: '+ASK[scriptN]():'';
+let storyNudged=false;
+function localNoam(text){
+ const neg=/(^|\s)(לא|רע|גרוע|קשה|עייף|עייפה|כואב|כואבת|בודד|בודדה|עצוב|עצובה|חלש|חלשה|לא משהו|ככה ככה|על הפנים)(?=[\s,.?!]|$)/.test(text);
+ const q=/\?\s*$/.test(text)&&!/^(כן|לא)/.test(text);
+ const s=scriptN;
+ if(q&&s<ASK.length){return `שאלה טובה. על זה אני עוד לא ${g('יודע','יודע')} לענות, אבל אני יכול לעזור עם היומן, תזכורות והודעות ל${famName()}.\n`+resume()}
+ if(s>=ASK.length){scriptN++;
+  if(neg)return `אני שומע אותך, ${first()}. רוצה שאבקש מ${famName()} להתקשר אליך?`;
+  if(/^(כן|בטח|אשמח)/.test(text)&&/להתקשר/.test(log.filter(m=>m.r==='n').slice(-1)[0]?.t||'')){pushAlert('info',`${first()} ישמח שתתקשרו`,'הוא אמר לנועם שהוא רוצה לדבר.');return `שלחתי ל${famName()}. ${g('היא','היא')} תתקשר אליך בקרוב.`}
+  return `אני כאן איתך. אפשר לבקש ממני לרשום תזכורת, לשאול מה יש לך היום, או פשוט לספר לי מה עובר עליך.`}
+ let a='';
+ if(s===0)a=neg?g('אוי, חבל שלא ישנת טוב. אולי תנוח קצת בצהריים.','אוי, חבל שלא ישנת טוב. אולי תנוחי קצת בצהריים.'):'איזה כיף לשמוע.';
+ else if(s===1)a=neg?`אני מצטער לשמוע. אם משהו מציק לך, אני כאן, ואפשר גם לספר ל${famName()}.`:'שמח לשמוע.';
+ else if(s===2){if(S.meds){const no=/(^|\s)(לא|שכחתי|עוד\s+לא)(?=[\s,.?!]|$)/.test(text)&&!/לקחתי/.test(text);const m=D.diary.find(i=>i.id==='meds');
+   if(no){if(m){const dt=new Date(Date.now()+30*6e4);m.snooze=m.snooze||{};m.snooze[T]=p2(dt.getHours())+':'+p2(dt.getMinutes());save()}a=g('לא נורא. כדאי לקחת עכשיו, ואזכיר לך שוב בעוד חצי שעה.','לא נורא. כדאי לקחת עכשיו, ואזכיר לך שוב בעוד חצי שעה.')}
+   else{if(m&&!isDone(m,T))markDone(m,T,true);a='מצוין, סימנתי לך ביומן.'}}else a='נשמע טוב.'}
+ else if(s===3){const no=/(^|\s)(לא|עוד\s+לא|לא\s+אכלתי)(?=[\s,.?!]|$)/.test(text);a=no?g('כדאי לאכול משהו קטן, אפילו פרוסה עם גבינה.','כדאי לאכול משהו קטן, אפילו פרוסה עם גבינה.'):'בתיאבון!'}
+ else if(s===4)a='מעולה.';
+ else if(s===5){if(text.length<25&&!storyNudged){storyNudged=true;return g('נשמע מעניין. ספר לי עוד קצת, אני אוהב לשמוע.','נשמע מעניין. ספרי לי עוד קצת, אני אוהב לשמוע.')}a='איזה סיפור. אני שומר אותו בספר החיים שלך.'}
+ else if(s===6){const n=W.filter(w=>text.includes(w)).length;scriptN++;
+  return (n===3?'זכרת את כל השלוש, כל הכבוד!':n>0?`זכרת ${n} מתוך 3, יפה מאוד.`:'לא נורא בכלל, זה רק משחק.')+` היה לי כיף לדבר איתך. אני מעדכן את ${famName()} שהכול בסדר. ובלשונית "היום שלי" רשום מה מחכה לך היום.`}
+ scriptN++;return a+' '+ASK[scriptN]()}
+
+// ----- reminders: Noam reminds on time; the family hears if something was missed -----
+function remindBubble(i){const t=bubble(i.x+(i.t?' · '+i.t:''),'remind',['cal','תזכורת מנועם']);log.push({r:'n',t:'תזכורת: '+i.x});
+ const row=el('div','row');const done=el('button','q soft','עשיתי ✓'),later=el('button','q soft','תזכיר לי בעוד 10 דקות');done.type=later.type='button';
+ done.onclick=()=>{markDone(i,T);row.replaceWith(el('div','sent','סימנתי ביומן ✓'))};
+ later.onclick=()=>{const dt=new Date(Date.now()+10*6e4);i.snooze=i.snooze||{};i.snooze[T]=p2(dt.getHours())+':'+p2(dt.getMinutes());save();row.replaceWith(el('div','sent','בסדר, אזכיר לך בעוד 10 דקות'))};
+ row.append(done,later);t.parentNode.append(row);$('chat').scrollTop=$('chat').scrollHeight;gping('chat');speak('תזכורת. '+i.x)}
+function tick(init){const now=nowT();
+ for(const i of itemsFor(T)){if(isDone(i,T))continue;const due=(i.snooze&&i.snooze[T])||i.t||S.hour,key='r|'+T+'|'+i.id+'|'+due;
+  if(!D.rem[key]&&due<=now){D.rem[key]=1;save();if(mins(now)-mins(due)<=30&&!(init&&mins(now)-mins(due)>5))remindBubble(i)}
+  const mk='m|'+T+'|'+i.id;if(i.t&&!D.rem[mk]&&mins(now)-mins(due)>=60){D.rem[mk]=1;save();pushAlert('remind',`${first()} עוד לא סימן: ${i.x}`,`היה רשום ל-${i.t}. אולי כדאי לבדוק איתו.`)}}
+ if($('gDay').classList.contains('show'))renderDay(true)}
+
+// ----- grandpa tabs -----
+const gtabs=[...document.querySelectorAll('.gtab')];
+function gshow(p){for(const b of gtabs){const on=b.dataset.g===p;b.setAttribute('aria-selected',String(on));if(on)b.classList.remove('ping')}
+ for(const [k,id] of [['chat','gChat'],['day','gDay'],['fam','gFam']])$(id).classList.toggle('show',k===p);
+ if(p==='day'){AF=null;renderDay()}if(p==='fam')renderGFam();if(p==='chat')$('chat').scrollTop=$('chat').scrollHeight}
+function gping(p){const b=gtabs.find(x=>x.dataset.g===p);if(b&&b.getAttribute('aria-selected')!=='true')b.classList.add('ping')}
+for(const b of gtabs)b.onclick=()=>gshow(b.dataset.g);
+
+// ----- "my day" screen for grandpa -----
+let AF=null,NF=null;
+function ditem(i,d,canDone,next){const r=el('div','ditem'+(isDone(i,d)?' done':next?' next':''));r.append(el('div','tm',i.t||'—'));
+ const tx=el('div','tx',i.x);const sub=[next&&!isDone(i,d)?'הדבר הבא':'',byLabel(i)].filter(Boolean).join(' · ');if(sub)tx.append(el('small',null,sub));r.append(tx);
+ if(canDone){const b=el('button','donebtn'+(isDone(i,d)?' is':''));b.type='button';
+  if(isDone(i,d)){b.append(svg('check'),'בוצע');b.setAttribute('aria-label','בוצע: '+i.x);b.onclick=()=>{delete i.done[d];save();renderDay();renderFamDiary()}}
+  else{b.append('עשיתי ✓');b.setAttribute('aria-label','לסמן שעשיתי: '+i.x);b.onclick=()=>markDone(i,d)}r.append(b)}
+ return r}
+function renderDay(soft){if(soft&&(AF||NF))return;const b=$('gDayBody');if(!b)return;b.replaceChildren();ensureMeds();const d=new Date();
+ const dc=el('div','datecard');dc.append(el('b',null,'יום '+DAYS[d.getDay()]),el('span',null,d.toLocaleDateString('he-IL',{day:'numeric',month:'long',year:'numeric'})),el('span',null,'השעה עכשיו '+nowT()));b.append(dc);
+ if(AF){b.append(addForm());return}
+ const items=itemsFor(T),nx=items.find(i=>!isDone(i,T)&&(i.t||'99')>=nowT())||items.find(i=>!isDone(i,T));
+ const h=el('div','gsec');h.append(svg('cal'),'מה יש לי היום');b.append(h);
+ if(!items.length)b.append(el('div','empty','אין כלום ביומן היום. יום חופשי!'));
+ for(const i of items)b.append(ditem(i,T,true,i===nx));
+ const add=el('button','addmed');add.type='button';add.append(el('b',null,'+'),'להוסיף תזכורת');add.onclick=()=>{AF={x:'',day:0,t:'10:00',noTime:false,daily:false};renderDay();setTimeout(()=>{const i=b.querySelector('.obin');if(i)i.focus()},0)};b.append(add);
+ const tm=itemsFor(fwd(1)).filter(i=>i.rep!=='daily');if(tm.length){b.append(el('div','gsec','מחר'));for(const i of tm)b.append(ditem(i,fwd(1),false))}
+ const later=[];for(let o=2;o<7;o++)for(const i of D.diary.filter(i=>i.d===fwd(o)&&i.rep!=='daily'))later.push([o,i]);
+ if(later.length){b.append(el('div','gsec','בהמשך השבוע'));for(const [o,i] of later){const r=ditem(i,fwd(o),false);r.querySelector('.tx small')?.remove();r.querySelector('.tx').append(el('small',null,dayLabel(fwd(o))));b.append(r)}}
+ const nh=el('div','gsec');nh.append(svg('note'),'חשוב לזכור');b.append(nh);
+ if(!D.notes.length)b.append(el('div','empty','עוד אין כאן כלום.'));
+ for(const n of D.notes){const c=el('div','notecard');c.append(svg('note'),el('div','tx',n.x));if(tts){const s=el('button','say');s.type='button';s.append(svg('speaker'),'הקרא');s.onclick=()=>speak(n.x);c.append(s)}b.append(c)}
+ if(NF!=null){const w=el('div','ginput'),inp=document.createElement('input');inp.placeholder='מה חשוב לזכור?';inp.value=NF;inp.setAttribute('aria-label','מה חשוב לזכור');inp.oninput=()=>NF=inp.value;
+  const sv=el('button','round','שמור');sv.type='button';sv.onclick=()=>{const x=(NF||'').trim();if(x){D.notes.push({id:uid(),x,by:'gp'});save();renderFamDiary()}NF=null;renderDay()};
+  inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();sv.click()}};w.append(inp,sv);b.append(w);setTimeout(()=>inp.focus(),0)}
+ else{const an=el('button','addmed');an.type='button';an.append(el('b',null,'+'),'לרשום משהו לזכור');an.onclick=()=>{NF='';renderDay()};b.append(an)}
+ b.append(el('div','hint','אפשר גם פשוט לכתוב לנועם: "תזכיר לי מחר בעשר ללכת לרופא"'))}
+function addForm(){const w=el('div','addbox');
+ w.append(el('h3',null,'תזכורת חדשה'),H('div',{cls:'obl'},'מה לזכור?'),input(AF.x,'למשל: להתקשר לאחות שלי',v=>AF.x=v,{'aria-label':'מה לזכור'}),
+  H('div',{cls:'obl'},'מתי?'),H('div',{cls:'row3'},...[[0,'היום'],[1,'מחר'],[2,'מחרתיים']].map(([v,l])=>choice(l,null,!AF.daily&&AF.day===v,()=>{AF.day=v;AF.daily=false;renderDay()}))),
+  H('div',{cls:'row2'},choice('כל יום',null,AF.daily,()=>{AF.daily=!AF.daily;renderDay()}),choice('בלי שעה',null,AF.noTime,()=>{AF.noTime=!AF.noTime;renderDay()})));
+ if(!AF.noTime)w.append(timePicker(AF.t,v=>AF.t=v));
+ const err=H('div',{cls:'err',role:'alert'});
+ w.append(err,goBtn('לשמור ביומן',()=>{const x=AF.x.trim();if(!x){err.textContent='כתבו מה לזכור';return}addItem(x,fwd(AF.day),AF.noTime?'':AF.t,'gp',AF.daily);AF=null;renderDay()}),
+  H('button',{type:'button',cls:'oblink',on:()=>{AF=null;renderDay()}},'ביטול'));
+ if(tts)setTimeout(()=>{},0);return w}
+
+// ----- family corner for grandpa: call, quick messages, letters -----
+let gsent='';
+function renderGFam(){const b=$('gFamBody');if(!b)return;b.replaceChildren();
+ const hd=el('div','gsec');hd.append(svg('people'),'המשפחה');b.append(hd);
+ if(S.phone){const a=el('a','bigb dark');a.href='tel:'+S.phone.replace(/[^\d+]/g,'');a.append(svg('phone'),'להתקשר ל'+famName());a.style.maxWidth='none';b.append(a)}
+ else b.append(el('div','empty',`כדי להתקשר מכאן, ${famName()} צריכה להוסיף את מספר הטלפון שלה בהגדרות.`));
+ b.append(el('div','gsec','לשלוח הודעה ל'+famName()));
+ const send=x=>{D.msgs.push({d:T,from:'gp',x});save();renderThread();ping('msgs');pingSeg();gsent='נשלח ל'+famName()+' ✓';renderGFam()};
+ const ch=el('div','choices');for(const x of ['אני בסדר, אל תדאגו ❤️','תתקשרו אליי כשיש לכם זמן',g('אני מתגעגע אליכם','אני מתגעגעת אליכם')])ch.append(choice(x,null,false,()=>send(x),'heart'));b.append(ch);
+ const w=el('div','ginput'),inp=document.createElement('input');inp.placeholder='או לכתוב משהו אחר…';inp.setAttribute('aria-label','הודעה למשפחה');
+ const sb=el('button','round','שלח');sb.type='button';sb.onclick=()=>{const x=inp.value.trim();if(x)send(x)};inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();sb.click()}};w.append(inp,sb);b.append(w);
+ if(gsent){b.append(el('div','sent',gsent));gsent=''}
+ const fm=D.msgs.filter(m=>m.from==='fam').slice(-5).reverse();
+ b.append(el('div','gsec','הודעות מהמשפחה'));if(!fm.length)b.append(el('div','empty','עוד אין הודעות.'));
+ for(const m of fm){const c=el('div','msg letter');const h=el('div','h');h.append(svg('heart'),'מ'+famName()+' · '+fmtD(m.d));const t=el('span',null,m.x);c.append(h,t);if(tts)addSay(c,t);b.append(c)}}
+
+// ----- family: grandpa's diary -----
+let FA={x:'',off:0,t:'10:00',daily:false},FN='';
+function renderFamDiary(){const p=$('p-diary');if(!p)return;ensureMeds();p.replaceChildren();
+ p.append(el('div','h3','היומן של '+S.gp),el('div','meta',`מה שתוסיפו כאן יופיע אצל ${first()} במסך "היום שלי", ונועם יזכיר לו בזמן.`));
+ const c=el('div','card fadd');const tx=document.createElement('input');tx.type='text';tx.placeholder='מה להזכיר? למשל: תור לרופא עיניים';tx.value=FA.x;tx.oninput=()=>FA.x=tx.value;tx.setAttribute('aria-label','מה להזכיר');
+ const chips=el('div','chips');for(let o=0;o<7;o++){const d=fwd(o),b=el('button','chip',o<2?dayLabel(d):DAYS[new Date(d+'T12:00').getDay()]+' '+new Date(d+'T12:00').getDate());b.type='button';b.setAttribute('aria-pressed',String(!FA.daily&&FA.off===o));b.onclick=()=>{FA.off=o;FA.daily=false;renderFamDiary()};chips.append(b)}
+ const dl=el('button','chip','כל יום');dl.type='button';dl.setAttribute('aria-pressed',String(FA.daily));dl.onclick=()=>{FA.daily=!FA.daily;renderFamDiary()};chips.append(dl);
+ const tm=document.createElement('input');tm.type='time';tm.value=FA.t;tm.oninput=()=>FA.t=tm.value;tm.setAttribute('aria-label','שעה');
+ const ab=el('button','btn');ab.type='button';ab.append(svg('plus'),'להוסיף ליומן של '+first());ab.onclick=()=>{const x=FA.x.trim();if(!x){tx.focus();return}addItem(x,fwd(FA.off),FA.t,'fam',FA.daily);FA={x:'',off:0,t:'10:00',daily:false};renderFamDiary()};
+ c.append(tx,chips,tm,ab);p.append(c);
+ const now=nowT();
+ for(let o=0;o<7;o++){const d=fwd(o),items=itemsFor(d).filter(i=>o===0||i.rep!=='daily');if(!items.length&&o>0)continue;
+  p.append(el('div','dayh',dayLabel(d)+(o>1?' · '+fmtD(d):'')));if(!items.length)p.append(el('div','meta','אין כלום ביומן.'));
+  for(const i of items){const r=el('div','frow');r.append(el('div','tm',i.t||'—'));const t=el('div','tx',i.x);if(i.by==='gp')t.append(el('span','tagd','רשם בעצמו'));if(i.rep==='daily')t.append(el('span','tagd','כל יום'));r.append(t);
+   const due=(i.snooze&&i.snooze[d])||i.t||S.hour;const stt=isDone(i,d)?['ok','בוצע ✓']:o===0&&due<now?['bad','עוד לא סומן']:['','ממתין'];r.append(el('span','stt'+(stt[0]?' '+stt[0]:''),stt[1]));
+   if(i.id!=='meds'){const x=el('button','rm','הסר');x.type='button';x.setAttribute('aria-label','להסיר: '+i.x);x.onclick=()=>{D.diary=D.diary.filter(z=>z!==i);save();renderFamDiary();renderDay()};r.append(x)}
+   p.append(r)}}
+ p.append(el('div','h3','חשוב שיזכור'));
+ for(const n of D.notes){const r=el('div','frow');r.append(el('div','tx',n.x));const x=el('button','rm','הסר');x.type='button';x.onclick=()=>{D.notes=D.notes.filter(z=>z!==n);save();renderFamDiary();renderDay()};r.append(x);p.append(r)}
+ const nc=el('div','fadd');const ni=document.createElement('input');ni.type='text';ni.placeholder='למשל: הקוד של הדלת למטה הוא 1948';ni.value=FN;ni.oninput=()=>FN=ni.value;ni.setAttribute('aria-label','משהו שחשוב שיזכור');
+ const nb=el('button','btn line');nb.type='button';nb.append(svg('plus'),'להוסיף');nb.onclick=()=>{const x=FN.trim();if(!x)return;D.notes.push({id:uid(),x,by:'fam'});FN='';save();renderFamDiary();renderDay();gping('day')};nc.append(ni,nb);p.append(nc)}
+
+function renderAll(){renderToday();renderWeek();renderBook();renderThread();renderFamDiary();renderDay();renderGFam()}
 
 // ---------- start ----------
 bubble(FIRST(),'bot');voicePanel();{const ml=S.medsList||(S.meds?S.meds.split(/,\s*/):[]);$('medsBox').append(medsEditor(ml,l=>{S.medsList=l;S.meds=medsJoin(l);saveS()}))}$('hourPick').append(timePicker(S.hour,v=>{if(v!==S.hour){S.hour=v;saveS();names()}}));names();renderAll();if(S.view==='f')view('f');if(!S.view)S.view='g';applyMode();if(!S.onboarded)obOpen();
 for(const m of D.msgs.filter(m=>m.from==='fam'&&m.d===T))deliver(m);
+ensureMeds();save();tick(true);setInterval(()=>tick(false),20000);
 (async()=>{
  const use=n=>window.claude&&window.claude.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
  [sample,tts,dict,downloads]=await Promise.all([use('sample'),use('tts'),use('dictation'),use('downloads')]);
