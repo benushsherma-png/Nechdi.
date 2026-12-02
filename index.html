@@ -259,6 +259,24 @@ body.big #box{font-size:24px}
 .medr .rm{flex:none;min-height:52px;border:2px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:700 16px var(--sans);padding:0 10px;cursor:pointer}
 .addmed{border:2.5px dashed var(--line);border-radius:16px;background:none;color:var(--ink);font:400 22px var(--display);padding:14px;min-height:62px;cursor:pointer;display:flex;gap:8px;align-items:center;justify-content:center;width:100%}
 .addmed b{font:800 30px/1 var(--sans)}
+/* ---------- app mode: only the chosen side, the way it will look in the store ---------- */
+.modebar{max-width:440px;margin:0 auto 14px;display:flex;align-items:center;gap:6px;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:4px;box-shadow:3px 3px 0 var(--hs)}
+.modebar b{font-size:13px;font-weight:800;padding:0 6px;white-space:nowrap}
+.modebar button{flex:1;border:0;background:none;border-radius:9px;padding:8px 4px;font-weight:700;font-size:15px;cursor:pointer;min-height:44px;position:relative}
+.modebar button[aria-pressed="true"]{background:var(--yellow);color:#14213d}
+body.app .intro,body.app .seg,body.app .cap,body.app .foot{display:none}
+body.app .col{max-width:440px}
+body.app .col:not(.on){display:none}
+body.app .device{height:calc(100dvh - 100px);min-height:560px}
+@media (max-width:900px){
+ body.app{padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+ body.app .modebar{max-width:none;margin:0;border-radius:0;border-width:0 0 2px;box-shadow:none;padding:4px 8px}
+ body.app .modebar button{min-height:38px;font-size:14px}
+ body.app .device{height:calc(100dvh - 50px);min-height:0;border-radius:0;border:0;box-shadow:none}
+ body.app.nobar .device{height:100dvh}}
+body.app.nobar{padding-top:max(20px,env(safe-area-inset-top,0px))}
+body.app.nobar .device{height:calc(100dvh - 40px)}
+@media (max-width:900px){body.app.nobar{padding-top:env(safe-area-inset-top,0px)}body.app.nobar .device{height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -298,6 +316,13 @@ body.big #box{font-size:24px}
 <div class="seg" role="group" aria-label="איזה מסך להציג">
  <button type="button" data-v="g" aria-pressed="true">הטלפון של סבא</button>
  <button type="button" data-v="f" aria-pressed="false">האפליקציה של המשפחה<i class="dot"></i></button>
+</div>
+
+<div class="modebar" id="modebar" hidden role="group" aria-label="איך להציג את האב טיפוס">
+ <b>תצוגה:</b>
+ <button type="button" data-m="g" aria-pressed="false">רק סבא</button>
+ <button type="button" data-m="f" aria-pressed="false">רק המשפחה<i class="dot"></i></button>
+ <button type="button" data-m="demo" aria-pressed="true">שני המסכים</button>
 </div>
 
 <div class="stage">
@@ -530,7 +555,16 @@ function ping(p){const t=tabs.find(x=>x.dataset.p===p);if(t&&t.getAttribute('ari
 const segs=[...document.querySelectorAll('.seg button')];
 function view(v){for(const b of segs){const on=b.dataset.v===v;b.setAttribute('aria-pressed',on);if(on)b.classList.remove('ping')}$('colG').classList.toggle('on',v==='g');$('colF').classList.toggle('on',v==='f')}
 for(const b of segs)b.onclick=()=>view(b.dataset.v);
-function pingSeg(){const b=segs[1];if(b.getAttribute('aria-pressed')!=='true')b.classList.add('ping')}
+function pingSeg(){const b=segs[1];if(b.getAttribute('aria-pressed')!=='true')b.classList.add('ping');const f=mbs.find(x=>x.dataset.m==='f');if(f.getAttribute('aria-pressed')!=='true')f.classList.add('ping')}
+// app mode: show only one side, full screen, like the real store app. The bar on top is prototype-only.
+const mbs=[...document.querySelectorAll('.modebar button')];
+// The app shows only the side chosen at sign-up. The side-by-side demo opens only with ?demo in the address.
+const DEMO=new URLSearchParams(location.search).has('demo');
+function applyMode(){const app=!DEMO||S.mode==='app';document.body.classList.toggle('app',app);$('modebar').hidden=!DEMO;document.body.classList.toggle('nobar',!DEMO);
+ for(const b of mbs){const on=app?b.dataset.m===S.view:b.dataset.m==='demo';b.setAttribute('aria-pressed',String(on));if(on)b.classList.remove('ping')}}
+function setMode(m){if(m==='demo')S.mode='demo';else{S.mode='app';S.view=m;view(m)}saveS();applyMode();window.scrollTo(0,0)}
+for(const b of mbs)b.onclick=()=>setMode(b.dataset.m);
+{const f=document.querySelector('.gtop .face');let t;f.addEventListener('pointerdown',()=>{t=setTimeout(()=>{if(confirm('להתחיל מחדש ולבחור שוב מי משתמש בטלפון?')){try{localStorage.removeItem('nechdi');localStorage.removeItem('nechdi2')}catch(e){}location.reload()}},2000)});for(const ev of ['pointerup','pointerleave','pointercancel'])f.addEventListener(ev,()=>clearTimeout(t))}
 
 const LV={good:'ok',mid:'mid',bad:'bad',unk:'unk'},lv=v=>LV[v]||'unk';
 const WORD={mood:{good:'טוב',mid:'קצת למטה',bad:'לא טוב'},sleep:{good:'ישן טוב',mid:'ישן חלקית',bad:'ישן רע'},meds:{good:'נלקחו',mid:'באיחור',bad:'לא נלקחו'},ate:{good:'אכל',mid:'אכל מעט',bad:'לא אכל'}};
@@ -718,14 +752,14 @@ function obRender(){
    goBtn(mine?(f?'בואי נתחיל':'בוא נתחיל'):'לאפליקציה',()=>{
     S.gp=gname().trim();S.fem=OB.title==='סבתא';S.hour=OB.hour;S.meds=OB.hasMeds?OB.meds:'';S.medsList=OB.hasMeds?OB.medsList.filter(x=>x.trim()):[];
     if(mine){S.fam=OB.fam.trim()?OB.fam.trim()+' ('+OB.frel+')':'המשפחה';S.phone=OB.fphone.trim()}else{S.fam=OB.me.trim()+' ('+OB.rel+')';S.phone=OB.phone.trim()}
-    S.view=OB.role;S.onboarded=true;saveS();D=seed();save();location.reload()}))}
+    S.view=OB.role;S.mode='app';S.onboarded=true;saveS();D=seed();save();location.reload()}))}
  const first=b.querySelector('input');if(first&&step!=='meds')setTimeout(()=>first.focus(),0);
 }
 
 function renderAll(){renderToday();renderWeek();renderBook();renderThread()}
 
 // ---------- start ----------
-bubble(FIRST(),'bot');voicePanel();{const ml=S.medsList||(S.meds?S.meds.split(/,\s*/):[]);$('medsBox').append(medsEditor(ml,l=>{S.medsList=l;S.meds=medsJoin(l);saveS()}))}$('hourPick').append(timePicker(S.hour,v=>{if(v!==S.hour){S.hour=v;saveS();names()}}));names();renderAll();if(S.view==='f')view('f');if(!S.onboarded)obOpen();
+bubble(FIRST(),'bot');voicePanel();{const ml=S.medsList||(S.meds?S.meds.split(/,\s*/):[]);$('medsBox').append(medsEditor(ml,l=>{S.medsList=l;S.meds=medsJoin(l);saveS()}))}$('hourPick').append(timePicker(S.hour,v=>{if(v!==S.hour){S.hour=v;saveS();names()}}));names();renderAll();if(S.view==='f')view('f');if(!S.view)S.view='g';applyMode();if(!S.onboarded)obOpen();
 for(const m of D.msgs.filter(m=>m.from==='fam'&&m.d===T))deliver(m);
 (async()=>{
  const use=n=>window.claude&&window.claude.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
