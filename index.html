@@ -300,6 +300,12 @@ body.big #box{font-size:24px}
 .fadd{display:flex;flex-direction:column;gap:10px}
 .fadd input[type=text],.fadd input[type=time]{font:500 17px var(--sans);padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);min-width:0}
 @media (max-width:420px){.gtab{font-size:16px;gap:4px}.gtab svg.i{width:20px;height:20px}.tab{font-size:12px}.tab svg.i{padding:3px 8px;width:38px}}
+/* keep the conversation visible: in the real app the demo-only quick replies (scam call, fall) are hidden, and short screens show one row of quick replies */
+body.app .q.warn{display:none}
+.callbar{padding:11px;font-size:20px}
+.gtabs{padding:6px 10px}
+@media (max-height:880px){.quick .q:nth-child(n+3){display:none}}
+#chat{min-height:120px}
 /* ---------- app mode: only the chosen side, the way it will look in the store ---------- */
 .modebar{max-width:440px;margin:0 auto 14px;display:flex;align-items:center;gap:6px;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:4px;box-shadow:3px 3px 0 var(--hs)}
 .modebar b{font-size:13px;font-weight:800;padding:0 6px;white-space:nowrap}
