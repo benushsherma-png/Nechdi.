@@ -1,0 +1,745 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>נכדי</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Secular+One&family=Heebo:wght@400;500;600;700;800&display=swap">
+<style>
+/* Identity: "fridge note" — graph paper, ink outlines, hard offset shadows, cobalt / sunflower / tomato. Two app screens side by side on wide, one + switch on narrow. */
+:root{
+ --paper:#f7f1e1;--grid:rgba(35,70,214,.09);--panel:#fffdf6;--sunk:#f3ecda;--ink:#14213d;--muted:#55607a;--line:#14213d;
+ --blue:#2346d6;--blue-ink:#ffffff;--yellow:#ffd23f;--red:#e8442e;--red-ink:#ffffff;
+ --ok:#bfeccc;--mid:#ffe48a;--bad:#ffc3b6;--pink:#ffb4c8;--skin:#ffe6c4;--hs:#14213d;
+ --display:"Secular One","Heebo",system-ui,sans-serif;--sans:"Heebo",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --paper:#0e1430;--grid:rgba(255,210,63,.06);--panel:#18204a;--sunk:#212b5e;--ink:#f7f1e1;--muted:#aab3d6;--line:#f7f1e1;
+ --blue:#6f8cff;--blue-ink:#0b1030;--yellow:#ffd23f;--red:#ff6b55;--red-ink:#1d0602;
+ --ok:#1f5a3a;--mid:#6a5512;--bad:#6b2a20;--pink:#c9607e;--skin:#ffe6c4;--hs:#000000;color-scheme:dark}}
+:root[data-theme="dark"]{
+ --paper:#0e1430;--grid:rgba(255,210,63,.06);--panel:#18204a;--sunk:#212b5e;--ink:#f7f1e1;--muted:#aab3d6;--line:#f7f1e1;
+ --blue:#6f8cff;--blue-ink:#0b1030;--yellow:#ffd23f;--red:#ff6b55;--red-ink:#1d0602;
+ --ok:#1f5a3a;--mid:#6a5512;--bad:#6b2a20;--pink:#c9607e;--skin:#ffe6c4;--hs:#000000;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px;
+ color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.5;direction:rtl;
+ padding:20px max(16px,env(safe-area-inset-right,0px)) 32px max(16px,env(safe-area-inset-left,0px))}
+button{font:inherit;color:inherit}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.flip{transform:scaleX(-1)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.intro{max-width:880px;margin:0 auto 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font:400 46px/1 var(--display);margin:0;position:relative;display:inline-block;padding:0 6px}
+.brand::before{content:"";position:absolute;inset:auto -4px 4px;height:18px;background:var(--yellow);z-index:-1;transform:rotate(-1.5deg);border-radius:3px}
+.brand i{font-style:normal;color:var(--red)}
+.intro p{margin:0;font-size:14px;font-weight:600;background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:4px 10px;transform:rotate(1deg)}
+.seg{display:none;max-width:440px;margin:0 auto 16px;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:4px;gap:4px;box-shadow:3px 3px 0 var(--hs)}
+.seg button{flex:1;border:0;background:none;padding:9px 6px;border-radius:9px;font-weight:700;font-size:15px;cursor:pointer;position:relative}
+.seg button[aria-pressed="true"]{background:var(--yellow);color:#14213d}
+.stage{display:flex;gap:34px;justify-content:center;align-items:flex-start}
+.col{flex:1;max-width:420px;min-width:0}
+.device{width:100%;height:min(860px,calc(100dvh - 110px));min-height:640px;background:var(--panel);border-radius:30px;border:2.5px solid var(--line);
+ box-shadow:7px 7px 0 var(--hs);display:flex;flex-direction:column;overflow:hidden;position:relative;min-width:0}
+.cap{text-align:center;margin-top:14px}
+.cap span{display:inline-block;font:400 17px var(--display);background:var(--yellow);color:#14213d;border:2px solid #14213d;border-radius:8px;padding:2px 12px;transform:rotate(-2deg)}
+.col:last-child .cap span{background:var(--pink);transform:rotate(2deg)}
+@media (max-width:900px){.seg{display:flex}.col{max-width:440px}.col:not(.on){display:none}.device{height:calc(100dvh - 160px);min-height:600px;border-radius:24px;box-shadow:5px 5px 0 var(--hs)}.cap{display:none}}
+.dot{position:absolute;top:5px;inset-inline-end:7px;width:10px;height:10px;border-radius:50%;background:var(--red);border:2px solid var(--panel);display:none}
+.ping>.dot,.ping .dot{display:block}
+.face{width:50px;height:50px;flex:none;border-radius:50%;border:2px solid var(--line)}
+
+/* ---------- grandpa ---------- */
+.gtop{display:flex;align-items:center;gap:10px;padding:14px 14px 12px;border-bottom:2.5px solid var(--line);background:var(--yellow);color:#14213d}
+.av{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:400 22px var(--display);background:var(--pink);color:#14213d;border:2px solid var(--line);flex:none}
+.av.ink{background:var(--blue);color:var(--blue-ink)}
+.who{flex:1;min-width:0}.who b{display:block;font:400 22px/1.1 var(--display)}.who small{font-size:13px;font-weight:600;opacity:.8}
+.live{display:inline-block;width:9px;height:9px;border-radius:50%;background:#1f9d55;border:1.5px solid #14213d;margin-inline-end:5px;vertical-align:middle}
+.ib{width:44px;height:44px;border-radius:12px;border:2px solid #14213d;background:#fffdf6;color:#14213d;display:grid;place-items:center;cursor:pointer;flex:none;box-shadow:2px 2px 0 #14213d}
+.ib[aria-pressed="true"]{background:#14213d;color:var(--yellow)}
+.ftop .ib{border-color:var(--line);background:var(--panel);color:var(--ink);box-shadow:2px 2px 0 var(--hs)}
+.sosb{height:44px;border-radius:12px;border:2px solid #14213d;background:var(--red);color:#fff;font-weight:800;padding:0 12px;display:flex;align-items:center;gap:6px;cursor:pointer;flex:none;box-shadow:2px 2px 0 #14213d}
+.ib:active,.sosb:active,.btn:active,.round:active,.bigb:active,.q:active{transform:translate(2px,2px);box-shadow:none}
+#chat{flex:1;overflow-y:auto;padding:18px 14px;display:flex;flex-direction:column;gap:12px;background:var(--panel)}
+.day{align-self:center;font-size:13px;font-weight:700;background:var(--sunk);border:1.5px solid var(--line);border-radius:999px;padding:2px 12px}
+.msg{max-width:86%;padding:11px 15px;border-radius:18px;font-size:20px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;border:2px solid var(--line)}
+body.big .msg{font-size:25px}body.big .q{font-size:19px}body.big #box{font-size:22px}
+.bot{background:var(--panel);align-self:flex-start;border-start-start-radius:4px;box-shadow:3px 3px 0 var(--hs)}
+.me{background:var(--blue);color:var(--blue-ink);align-self:flex-end;border-start-end-radius:4px}
+.shield{background:var(--bad);align-self:flex-start;border-start-start-radius:4px;box-shadow:3px 3px 0 var(--hs)}
+.shield .h,.letter .h{display:flex;align-items:center;gap:7px;font:400 16px var(--display);margin-bottom:4px}
+.letter{align-self:stretch;max-width:100%;background:var(--yellow);color:#14213d;border-radius:6px;box-shadow:4px 4px 0 var(--hs);transform:rotate(-1deg);font:400 22px/1.4 var(--display);margin:6px 4px}
+.letter .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.letter .say{color:#14213d}
+.sys{align-self:center;font-size:14px;font-weight:600;color:var(--muted);border:0}
+.typing{color:var(--muted)}
+.say{border:0;background:none;color:inherit;opacity:.75;cursor:pointer;padding:4px;margin-top:2px;border-radius:8px;display:inline-flex;vertical-align:middle;margin-inline-start:6px}
+.say svg.i{width:20px;height:20px}
+.quick{display:flex;gap:8px;padding:12px 14px 4px;overflow-x:auto;scrollbar-width:none;border-top:2.5px solid var(--line);background:var(--sunk)}
+.quick::-webkit-scrollbar{display:none}
+.q{border:2px solid var(--line);background:var(--panel);border-radius:12px;padding:9px 13px;font-size:16px;font-weight:700;cursor:pointer;white-space:nowrap;flex:none;box-shadow:2px 2px 0 var(--hs)}
+.q.warn{background:var(--bad)}
+.q.soft{background:#fffdf6;color:#14213d;border-color:#14213d;box-shadow:2px 2px 0 #14213d}
+.gbar{display:flex;gap:8px;padding:10px 14px 16px;align-items:center;background:var(--sunk)}
+#box{flex:1;min-width:0;font:500 19px var(--sans);padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--panel);color:var(--ink)}
+.round{width:50px;height:50px;border-radius:14px;border:2px solid var(--line);display:grid;place-items:center;cursor:pointer;flex:none;background:var(--blue);color:var(--blue-ink);box-shadow:2px 2px 0 var(--hs)}
+.round.alt{background:var(--panel);color:var(--ink)}
+.round.on{background:var(--red);color:var(--red-ink)}
+.round[disabled]{opacity:.5}
+.callbar{margin:0;display:flex;align-items:center;justify-content:center;gap:10px;border:0;border-top:2.5px solid var(--line);background:#1f9d55;color:#fff;font:400 19px var(--display);padding:12px;cursor:pointer}
+/* overlays */
+.over{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:28px;text-align:center;z-index:5}
+.over.show{display:flex}
+#call{background:var(--blue);color:#fff;background-image:radial-gradient(rgba(255,255,255,.12) 1.5px,transparent 1.5px);background-size:18px 18px}
+.bigav{width:150px;height:150px;border-radius:50%;position:relative;border:3px solid #14213d;box-shadow:5px 5px 0 #14213d;background:var(--yellow)}
+.bigav svg{width:100%;height:100%;border-radius:50%}
+.bigav.pulse::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:4px solid var(--yellow);animation:p 1.2s ease-out infinite}
+@keyframes p{from{transform:scale(.92);opacity:1}to{transform:scale(1.28);opacity:0}}
+@media (prefers-reduced-motion:reduce){.bigav.pulse::after{animation:none}}
+#callState{font-size:14px;font-weight:700;background:#14213d;color:var(--yellow);border-radius:999px;padding:3px 12px}
+#callName{font:400 30px var(--display);margin-top:-4px}
+#callLine{font:500 22px/1.45 var(--sans);max-width:28ch;min-height:4.4em}
+#talk{width:100%;max-width:300px;padding:20px;border-radius:999px;border:3px solid #14213d;background:var(--yellow);color:#14213d;font:400 24px var(--display);display:flex;gap:10px;align-items:center;justify-content:center;cursor:pointer;box-shadow:4px 4px 0 #14213d}
+#talk.on{background:var(--red);color:#fff}#talk[disabled]{opacity:.55}
+#hang{border:0;background:none;color:#fff;font-size:16px;font-weight:600;cursor:pointer;display:flex;gap:6px;align-items:center;text-decoration:underline;text-underline-offset:4px}
+#sos{background:var(--panel);background-image:repeating-linear-gradient(-45deg,transparent 0 22px,color-mix(in srgb,var(--red) 9%,transparent) 22px 44px)}
+#sos .ring{width:100px;height:100px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;border:3px solid var(--line);box-shadow:4px 4px 0 var(--hs)}
+#sos .ring svg.i{width:48px;height:48px}
+#sos h2{font:400 34px var(--display);margin:0}
+#sos p{margin:0;font-size:19px;font-weight:500;max-width:28ch}
+.bigb{width:100%;max-width:320px;border:2.5px solid var(--line);border-radius:16px;padding:16px;font:400 21px var(--display);display:flex;gap:10px;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;box-shadow:3px 3px 0 var(--hs)}
+.bigb.red{background:var(--red);color:#fff}.bigb.dark{background:var(--blue);color:var(--blue-ink)}.bigb.line{background:var(--panel);color:var(--ink);font:600 17px var(--sans)}
+
+/* ---------- family ---------- */
+.ftop{display:flex;align-items:flex-start;gap:12px;padding:18px 18px 12px;border-bottom:2.5px solid var(--line);background:var(--pink);color:#14213d}
+.ftop h2{font:400 28px/1.15 var(--display);margin:0}
+.ftop small{font-size:14px;font-weight:600;opacity:.8}
+.ftop .ib{border-color:#14213d;background:#fffdf6;color:#14213d;box-shadow:2px 2px 0 #14213d}
+.fbody{flex:1;overflow-y:auto;padding:16px 16px 22px}
+.pane{display:none;flex-direction:column;gap:14px}.pane.show{display:flex}
+.tabbar{display:flex;border-top:2.5px solid var(--line);background:var(--panel);padding:6px 6px 10px;gap:4px}
+.tab{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;position:relative;border-radius:12px}
+.tab svg.i{padding:3px 12px;width:46px;height:30px;border-radius:999px;box-sizing:border-box}
+.tab[aria-selected="true"]{color:var(--ink)}
+.tab[aria-selected="true"] svg.i{background:var(--yellow);color:#14213d;border:2px solid var(--line)}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:14px;box-shadow:3px 3px 0 var(--hs)}
+.gcard{display:flex;align-items:center;gap:12px}
+.gcard b{font:400 20px var(--display);display:block}
+.gcard small{color:var(--muted);font-size:14px;font-weight:500}
+.stt{margin-inline-start:auto;font-size:13px;font-weight:800;border-radius:8px;padding:3px 9px;background:var(--sunk);border:2px solid var(--line);white-space:nowrap}
+.stt.ok{background:var(--ok)}
+.al{display:flex;gap:12px;align-items:flex-start;border-radius:16px;padding:13px 15px;background:var(--mid);border:2px solid var(--line);box-shadow:3px 3px 0 var(--hs)}
+.al.sos,.al.scam{background:var(--red);color:#fff}
+.al.info{background:var(--panel)}
+.al b{display:block;font:400 18px var(--display)}.al span{font-size:15px;font-weight:500}.al small{display:block;opacity:.8;font-size:13px;margin-top:2px;font-weight:600}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{border:2px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0;background:var(--panel);box-shadow:3px 3px 0 var(--hs)}
+.tile .lab{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700}
+.tile .lab svg.i{width:19px;height:19px}
+.tile .val{font:400 21px/1.2 var(--display)}
+.tile.ok{background:var(--ok)}.tile.mid{background:var(--mid)}.tile.bad{background:var(--bad)}.tile.unk .val{color:var(--muted)}
+.tile.wide{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;background:var(--panel)}
+.pips{display:flex;gap:6px}.pips i{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);background:var(--panel)}.pips i.on{background:var(--yellow)}
+.note-card{background:var(--panel);border:2px solid var(--line);border-radius:6px;padding:18px 18px 16px;position:relative;box-shadow:4px 4px 0 var(--hs);margin-top:8px}
+.note-card::before{content:"";position:absolute;top:-11px;inset-inline-start:50%;width:84px;height:20px;margin-inline-start:-42px;background:color-mix(in srgb,var(--yellow) 75%,transparent);transform:rotate(-3deg)}
+.note-card .from{font-size:13px;font-weight:800;margin-bottom:6px;color:var(--blue)}
+.note-card p{margin:0;font:500 18px/1.65 var(--sans)}
+.meta{font-size:13px;color:var(--muted);font-weight:500}
+.btn{border:2px solid var(--line);border-radius:14px;padding:14px;font:400 19px var(--display);cursor:pointer;background:var(--blue);color:var(--blue-ink);display:flex;gap:8px;align-items:center;justify-content:center;width:100%;box-shadow:3px 3px 0 var(--hs)}
+.btn.line{background:var(--panel);color:var(--ink)}
+.btn[disabled]{opacity:.55}
+.h3{font:400 21px var(--display);margin:4px 0 0}
+.wk{display:grid;grid-template-columns:auto repeat(7,minmax(0,1fr));gap:8px 4px;align-items:center;justify-items:center}
+.wk .hd{font-size:13px;font-weight:800}.wk .hd.now{background:var(--yellow);color:#14213d;border-radius:6px;padding:0 4px}
+.wk .rl{justify-self:start;display:flex}.wk .rl svg.i{width:20px;height:20px}
+.c{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:800;background:var(--ok);border:2px solid var(--line)}
+.c.mid{background:var(--mid)}.c.bad{background:var(--bad)}.c.unk{background:none;border-style:dashed;opacity:.5}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;font-weight:600}
+.legend span{display:flex;align-items:center;gap:6px}.legend i.c{width:26px;height:26px;font-style:normal;font-size:13px}
+.ins{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.ins li{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:13px 15px;font-size:16px;font-weight:500;box-shadow:3px 3px 0 var(--hs)}
+.ins li .ic{color:var(--blue);margin-top:2px}
+.cover{background:var(--blue);color:#fff;border:2.5px solid var(--line);border-radius:6px 18px 18px 6px;padding:24px 22px;position:relative;overflow:hidden;box-shadow:5px 5px 0 var(--hs)}
+.cover::before{content:"";position:absolute;inset-block:0;inset-inline-end:14px;width:4px;background:rgba(255,255,255,.35)}
+.cover small{font-size:13px;font-weight:700;opacity:.85}
+.cover h3{font:400 30px/1.15 var(--display);margin:6px 0 8px}
+.cover span{display:inline-block;background:var(--yellow);color:#14213d;font-weight:800;font-size:13px;border-radius:6px;padding:2px 8px;transform:rotate(-2deg)}
+.ch{padding:16px 2px;border-bottom:2px dashed color-mix(in srgb,var(--line) 35%,transparent)}
+.ch .n{font-size:12px;font-weight:800;color:var(--red);letter-spacing:.4px}
+.ch h4{font:400 23px/1.25 var(--display);margin:2px 0 4px}
+.ch p{margin:8px 0 0;font:400 18px/1.8 var(--sans)}
+.tagd{font-size:11px;border:1.5px solid var(--line);border-radius:6px;padding:0 6px;color:var(--ink);margin-inline-start:6px;font-weight:700}
+.thread{display:flex;flex-direction:column;gap:10px}
+.thread .msg{font-size:17px}.thread .meta{margin-top:4px;font-size:12px;color:inherit;opacity:.8}
+textarea{font:500 17px var(--sans);padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--panel);color:var(--ink);resize:none;min-height:72px;width:100%}
+.sugg{display:flex;gap:8px;flex-wrap:wrap}
+.set{display:flex;flex-direction:column;gap:12px}
+.set label{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:700}
+.set input{font:500 17px var(--sans);padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);min-width:0}
+.foot{max-width:880px;margin:26px auto 0;text-align:center;font-size:13px;font-weight:600;color:var(--muted)}
+
+/* ---------- made for older eyes and hands: bigger type, stronger contrast, 56px+ targets, words next to icons, nothing tilted or hidden in sideways scroll ---------- */
+:root{--muted:#333d55}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--muted:#d3d9f0}}
+:root[data-theme="dark"]{--muted:#d3d9f0}
+#chat{padding:20px 14px;gap:14px}
+.msg{font-size:23px;line-height:1.55;font-weight:500;max-width:92%}
+body.big .msg{font-size:29px}
+.who b{font-size:26px}.who small{font-size:16px;opacity:1;font-weight:700}
+.letter{transform:none;font-size:25px;margin:6px 0}
+.quick{display:grid;grid-template-columns:1fr 1fr;overflow:visible;padding:12px 14px 4px;gap:10px}
+.q{white-space:normal;min-height:54px;font-size:19px;text-align:center;line-height:1.25;padding:8px 10px}
+body.big .q{font-size:22px}
+#box{font-size:21px;min-height:58px}
+body.big #box{font-size:24px}
+.round{width:auto;min-width:64px;height:58px;padding:0 14px;gap:6px;display:flex;align-items:center;justify-content:center;font:800 19px var(--sans)}
+.ib{width:52px;height:52px}.sosb{height:52px;font-size:20px;padding:0 16px}
+.say{opacity:1;font:700 17px var(--sans);gap:6px;align-items:center;border:2px solid currentColor;border-radius:10px;padding:4px 12px;margin:10px 0 0;display:flex;width:max-content;min-height:40px}
+.callbar{font-size:22px;padding:16px}
+#callLine{font-size:27px;font-weight:600}
+#callState{font-size:17px}
+#talk{font-size:27px;padding:24px}
+#hang{font-size:19px}
+#sos p{font-size:22px}
+.day{font-size:15px}
+.meta{font-size:15px}
+.tab{font-size:14px}
+.tile .lab{font-size:16px}.tile .val{font-size:23px}
+.al b{font-size:19px}.al span{font-size:17px}.al small{font-size:14px}
+.note-card p{font-size:20px}
+.ch p{font-size:20px}
+.ins li{font-size:17px}
+.intro p,.cap span,.col:last-child .cap span,.cover span{transform:none}
+@media (max-width:900px){.intro{margin-bottom:12px}.intro p{display:none}.brand{font-size:38px}.device{height:calc(100dvh - 130px)}.quick{gap:8px;padding:10px 12px 2px}.q{min-height:48px;font-size:17px}.gtop{padding:10px 12px}}
+/* ---------- onboarding: one question per screen, huge targets, no passwords ---------- */
+.ob{position:fixed;inset:0;z-index:50;background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:26px 26px;overflow-y:auto;display:flex;justify-content:center;align-items:flex-start;padding:24px 16px 40px}
+.obcard{width:100%;max-width:480px;background:var(--panel);border:2.5px solid var(--line);border-radius:28px;box-shadow:7px 7px 0 var(--hs);padding:18px 20px 24px;display:flex;flex-direction:column;gap:18px;margin-top:3vh}
+.obtop{display:flex;align-items:center;justify-content:space-between;min-height:48px;gap:10px}
+.oblink{border:0;background:none;font:700 19px var(--sans);text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:10px 4px;color:var(--ink)}
+.obprog{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}.obprog i{width:14px;height:12px;border-radius:6px;border:2px solid var(--line)}.obsay{white-space:nowrap}.obprog i.on{background:var(--yellow)}
+.obbody{display:flex;flex-direction:column;gap:16px}
+.obbody h2{font:400 32px/1.2 var(--display);margin:0}
+.obbody p{font-size:21px;line-height:1.5;margin:0;font-weight:500}
+.obin{font:600 26px var(--sans);padding:15px 18px;border-radius:16px;border:2.5px solid var(--line);background:var(--sunk);color:var(--ink);width:100%;min-width:0}
+.obin.code{letter-spacing:16px;text-align:center;font-size:38px;padding-inline-start:34px}
+.obl{display:flex;flex-direction:column;gap:6px;font-size:18px;font-weight:700}
+.choices{display:flex;flex-direction:column;gap:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choice{display:flex;align-items:center;gap:14px;width:100%;border:2.5px solid var(--line);border-radius:18px;padding:14px 18px;background:var(--panel);color:var(--ink);font:400 25px/1.2 var(--display);cursor:pointer;box-shadow:3px 3px 0 var(--hs);text-align:start;min-height:76px}
+.row2 .choice{justify-content:center;text-align:center;min-height:64px;font-size:24px}
+.choice small{display:block;font:500 17px/1.35 var(--sans);color:var(--muted);margin-top:3px}
+.choice svg.i{width:34px;height:34px}
+.choice[aria-pressed="true"]{background:var(--yellow);color:#14213d}
+.choice[aria-pressed="true"] small{color:#14213d}
+.choice:active,.obgo:active{transform:translate(2px,2px);box-shadow:none}
+.obgo{font-size:24px;padding:18px;min-height:66px}
+.hint{background:var(--mid);border:2px dashed var(--line);border-radius:12px;padding:8px 12px;font-size:18px;font-weight:700}
+.err{color:var(--red);font-weight:800;font-size:19px;min-height:1.2em;margin:-6px 0 0}
+.obface{width:130px;height:130px;border-radius:50%;border:3px solid var(--line);box-shadow:5px 5px 0 var(--hs);align-self:center}
+.obsay{border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:8px 12px;font:700 17px var(--sans);display:flex;align-items:center;gap:6px;cursor:pointer;min-height:48px}
+/* ---------- time picker: any hour and minute, big +/− (hold to run fast), analog clock that follows ---------- */
+.tp{display:flex;flex-direction:column;align-items:center;gap:14px;border:2.5px solid var(--line);border-radius:22px;padding:16px 12px;background:var(--sunk)}
+.tp .clk{width:130px;height:130px}
+.tp-now{font:400 24px var(--display);text-align:center}
+.tp-d{display:flex;align-items:flex-start;gap:8px;direction:ltr}
+.tp-c{display:flex;flex-direction:column;align-items:center;gap:8px}
+.tp-c small{font:700 17px var(--sans)}
+.tp-n{font:400 60px/1 var(--display);min-width:2.2ch;text-align:center;background:var(--panel);border:2.5px solid var(--line);border-radius:16px;padding:10px 8px;font-variant-numeric:tabular-nums}
+.tp-colon{font:400 56px/1 var(--display);margin-top:72px}
+.tp-b{width:84px;height:58px;border:2.5px solid var(--line);border-radius:14px;background:var(--yellow);color:#14213d;font:800 34px/1 var(--sans);cursor:pointer;box-shadow:2px 2px 0 var(--hs);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.tp-b:active{transform:translate(2px,2px);box-shadow:none}
+.tp-pre{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tp-pre .q{min-height:48px;font-size:18px;direction:ltr}
+.tp-pre .q[aria-pressed="true"]{background:var(--yellow);color:#14213d}
+/* meds list: one box per medicine, "add another" opens a new box */
+.medl{display:flex;flex-direction:column;gap:10px}
+.medr{display:flex;gap:8px;align-items:center}
+.medr .num{width:40px;height:40px;flex:none;border-radius:50%;border:2.5px solid var(--line);background:var(--yellow);color:#14213d;display:grid;place-items:center;font:400 20px var(--display)}
+.medr input{flex:1;min-width:0;font:600 22px var(--sans);padding:13px 14px;border-radius:14px;border:2.5px solid var(--line);background:var(--sunk);color:var(--ink)}
+.medr .rm{flex:none;min-height:52px;border:2px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:700 16px var(--sans);padding:0 10px;cursor:pointer}
+.addmed{border:2.5px dashed var(--line);border-radius:16px;background:none;color:var(--ink);font:400 22px var(--display);padding:14px;min-height:62px;cursor:pointer;display:flex;gap:8px;align-items:center;justify-content:center;width:100%}
+.addmed b{font:800 30px/1 var(--sans)}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14v-4"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.2A8 8 0 1 1 20 12z"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3.5l2 5-2.3 1.4a11 11 0 0 0 5.4 5.4L15 13.5l5 2V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.5a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.8-3.4 7.9-8 9-4.6-1.1-8-4.2-8-9V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.3v.2"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M3 19 8 6l5 13M4.9 14.5h6.2M15 19l3-8 3 8M15.9 16.6h4.2"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 1 1 9.5 4.5a6.3 6.3 0 0 0 10 10z"/></symbol>
+  <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.7 14.2a4.3 4.3 0 0 0 6.6 0M9.2 9.8v.3M14.8 9.8v.3"/></symbol>
+  <symbol id="i-pill" viewBox="0 0 24 24"><path d="M10.6 4.6a4.5 4.5 0 0 1 6.4 6.4l-6 6a4.5 4.5 0 0 1-6.4-6.4z"/><path d="M7.6 7.6l6.4 6.4"/></symbol>
+  <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3.5 11h17a8.5 8.5 0 0 1-17 0zM9 7.5c0-1.2 1.2-1.6 1.2-3M13.5 7.5c0-1.2 1.2-1.6 1.2-3"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5c.6 4.3 2.4 6.3 6.5 7-4.1.7-5.9 2.7-6.5 7-.6-4.3-2.4-6.3-6.5-7 4.1-.7 5.9-2.7 6.5-7z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.2"/></symbol>
+  <symbol id="i-sos" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.3v.2"/></symbol>
+  <symbol id="face" viewBox="0 0 48 48"><rect width="48" height="48" fill="#ffd23f"/><path d="M8 52c2-10 8-14 16-14s14 4 16 14z" fill="#2346d6" stroke="#14213d" stroke-width="2"/><circle cx="24" cy="25" r="11.5" fill="#ffe6c4" stroke="#14213d" stroke-width="2"/><path d="M12.6 24.5c-.6-7.5 4.4-12.5 11.4-12.5s12 5 11.4 12.5c-2.6-3.4-6.8-5.2-11.4-5.2s-8.8 1.8-11.4 5.2z" fill="#14213d"/><circle cx="20" cy="26.5" r="1.5" fill="#14213d"/><circle cx="28" cy="26.5" r="1.5" fill="#14213d"/><path d="M20.5 30.5q3.5 3 7 0" fill="none" stroke="#14213d" stroke-width="1.8" stroke-linecap="round"/><circle cx="17" cy="30" r="1.8" fill="#ffb4c8"/><circle cx="31" cy="30" r="1.8" fill="#ffb4c8"/></symbol>
+ </defs>
+</svg>
+
+<div class="intro">
+ <h1 class="brand">נכדי<i>.</i></h1>
+ <p>הדגמה של המוצר · שום הודעה לא נשלחת באמת</p>
+ <button class="q" id="wipe" type="button">↺ לאפס הכול ולהתחיל מההתחלה</button>
+</div>
+
+<div class="seg" role="group" aria-label="איזה מסך להציג">
+ <button type="button" data-v="g" aria-pressed="true">הטלפון של סבא</button>
+ <button type="button" data-v="f" aria-pressed="false">האפליקציה של המשפחה<i class="dot"></i></button>
+</div>
+
+<div class="stage">
+ <!-- ===== grandpa ===== -->
+ <div class="col on" id="colG">
+ <section class="device" aria-label="הטלפון של סבא">
+  <div class="gtop">
+   <svg class="face" aria-hidden="true"><use href="#face"/></svg>
+   <div class="who"><b>נועם</b><small><span class="live"></span><span id="sub"></span></small></div>
+   <button class="ib" id="bigBtn" type="button" aria-pressed="false" aria-label="טקסט גדול"><svg class="i"><use href="#i-text"/></svg></button>
+   <button class="sosb" id="sosBtn" type="button"><svg class="i"><use href="#i-sos"/></svg>עזרה</button>
+  </div>
+  <div id="chat" role="log" aria-live="polite"><div class="day" id="dayLbl"></div></div>
+  <button class="callbar" id="callBtn" type="button" hidden><svg class="i"><use href="#i-phone"/></svg>לדבר עם נועם בקול</button>
+  <div class="quick" id="quick"></div>
+  <form class="gbar" id="form" autocomplete="off">
+   <input id="box" placeholder="לכתוב לנועם…" aria-label="התשובה של סבא">
+   <button class="round alt" id="mic" type="button" hidden><svg class="i"><use href="#i-mic"/></svg>דבר</button>
+   <button class="round" id="send" type="submit">שלח</button>
+  </form>
+
+  <div class="over" id="call" role="dialog" aria-label="שיחה קולית עם נועם">
+   <div id="callState">מתחבר…</div>
+   <div class="bigav" id="callAv"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#face"/></svg></div>
+   <div id="callName">נועם</div>
+   <div id="callLine"></div>
+   <button id="talk" type="button"><svg class="i"><use href="#i-mic"/></svg><span>לחץ ודבר</span></button>
+   <button id="hang" type="button"><svg class="i"><use href="#i-x"/></svg>לסיים את השיחה</button>
+  </div>
+
+  <div class="over" id="sos" role="alertdialog" aria-labelledby="sosH">
+   <div class="ring"><svg class="i"><use href="#i-sos"/></svg></div>
+   <h2 id="sosH">אני כאן איתך</h2>
+   <p id="sosTxt"></p>
+   <button class="bigb red" id="sos101" type="button"><svg class="i"><use href="#i-phone"/></svg>מד״א 101</button>
+   <a class="bigb dark" id="sosCall" href="#"><svg class="i"><use href="#i-phone"/></svg><span></span></a>
+   <button class="bigb line" id="sosOk" type="button">הכול בסדר, לחצתי בטעות</button>
+  </div>
+ </section>
+ <div class="cap"><span>הטלפון של סבא</span></div>
+ </div>
+
+ <!-- ===== family ===== -->
+ <div class="col" id="colF">
+ <section class="device" aria-label="האפליקציה של המשפחה">
+  <div class="ftop">
+   <div style="flex:1;min-width:0"><h2 id="hello"></h2><small id="dateLbl"></small></div>
+   <button class="ib" id="gear" type="button" aria-label="הגדרות"><svg class="i"><use href="#i-gear"/></svg></button>
+  </div>
+  <div class="fbody">
+   <div class="pane show" id="p-today">
+    <div class="card gcard"><div class="av ink" id="gpAv"></div><div><b id="gpName"></b><small id="gpLast"></small></div><span class="stt" id="gpStt"></span></div>
+    <div id="alerts" style="display:flex;flex-direction:column;gap:10px"></div>
+    <div class="tiles" id="tiles"></div>
+    <div class="note-card"><div class="from" id="noteFrom">העדכון מנועם</div><p id="famMsg"></p></div>
+    <div class="meta" id="famMeta"></div>
+    <button class="btn" id="sumBtn" type="button"><svg class="i"><use href="#i-spark"/></svg>לסכם את שיחת הבוקר</button>
+   </div>
+
+   <div class="pane" id="p-week">
+    <div class="h3">שבעת הימים האחרונים</div>
+    <div class="card"><div class="wk" id="week"></div></div>
+    <div class="legend"><span><i class="c">✓</i>טוב</span><span><i class="c mid">~</i>בינוני</span><span><i class="c bad">!</i>כדאי לבדוק</span><span><i class="c">3</i>מילים שזכר במשחק הזיכרון (מתוך 3)</span></div>
+    <div class="h3">מה כדאי לדעת</div>
+    <ul class="ins" id="ins"></ul>
+    <div class="meta">נכדי לא מאבחן. הוא שם לב לשינויים, כדי שתוכלו לשאול בזמן.</div>
+   </div>
+
+   <div class="pane" id="p-book">
+    <div class="cover"><small>נאסף בשיחות הבוקר</small><h3 id="bookH"></h3><span id="bookN"></span></div>
+    <div id="book"></div>
+    <button class="btn line" id="dl" type="button" hidden><svg class="i"><use href="#i-down"/></svg>להוריד את הספר</button>
+   </div>
+
+   <div class="pane" id="p-msgs">
+    <div class="meta">נועם מעביר את ההודעה בשיחה הבאה, ומקריא אותה לסבא בקול.</div>
+    <div class="thread" id="thread"></div>
+    <div class="sugg" id="qmsg"></div>
+    <textarea id="famBox" placeholder="לכתוב לסבא…" aria-label="הודעה לסבא"></textarea>
+    <button class="btn" id="famSend" type="button"><svg class="i"><use href="#i-heart"/></svg>לשלוח לסבא</button>
+   </div>
+
+   <div class="pane" id="p-set">
+    <div class="h3">הגדרות</div>
+    <div class="set">
+     <label>שם הסבא או הסבתא<input id="gp"></label>
+     <label>השם שלך<input id="fam"></label>
+     <label>הטלפון שלך<input id="phone" inputmode="tel" dir="ltr" placeholder="050-0000000"></label>
+     <div class="obl" style="font-size:14px">תרופות<div id="medsBox"></div></div>
+     <div class="obl" style="font-size:14px">הקול של נועם<div id="voiceBox" class="choices"></div></div>
+     <div class="obl" style="font-size:14px">שעת השיחה היומית<div id="hourPick"></div></div>
+    </div>
+    <button class="btn line" id="reset" type="button">לאפס את ההדגמה</button>
+    <button class="btn line" id="newUser" type="button">↺ לאפס הכול ולהתחיל מההתחלה</button>
+   </div>
+  </div>
+  <nav class="tabbar" role="tablist">
+   <button class="tab" role="tab" data-p="today" aria-selected="true"><svg class="i"><use href="#i-home"/></svg>היום<i class="dot"></i></button>
+   <button class="tab" role="tab" data-p="week" aria-selected="false"><svg class="i"><use href="#i-chart"/></svg>השבוע<i class="dot"></i></button>
+   <button class="tab" role="tab" data-p="book" aria-selected="false"><svg class="i"><use href="#i-book"/></svg>ספר החיים<i class="dot"></i></button>
+   <button class="tab" role="tab" data-p="msgs" aria-selected="false"><svg class="i"><use href="#i-chat"/></svg>הודעות<i class="dot"></i></button>
+  </nav>
+ </section>
+ <div class="cap"><span>האפליקציה של המשפחה</span></div>
+ </div>
+</div>
+<p class="foot">אב טיפוס. התשובות של נועם נכתבות על ידי Claude, והנתונים נשמרים רק בדפדפן הזה.</p>
+
+<div class="ob" id="ob" hidden role="dialog" aria-modal="true" aria-label="הרשמה לנכדי">
+ <div class="obcard">
+  <div class="obtop"><button class="oblink" id="obBack" type="button">→ חזרה</button><button class="obsay" id="obSay" type="button" hidden><svg class="i"><use href="#i-speaker"/></svg>הקרא בקול</button><div class="obprog" id="obProg"></div></div>
+  <div class="obbody" id="obBody"></div>
+ </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const st={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const S=Object.assign({gp:'סבא משה',fam:'דנה (הבת)',phone:'',meds:'כדור ללחץ דם',hour:'09:00',big:false},st.get('nechdi',{}));
+const saveS=()=>st.set('nechdi',S);
+const dk=t=>new Date(t).toLocaleDateString('en-CA'),T=dk(Date.now()),DAYN=Math.floor(Date.now()/864e5),ago=n=>dk(Date.now()-n*864e5);
+const hm=()=>new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});
+const first=()=>S.gp.replace(/^(סבא|סבתא)\s+/,''),famName=()=>S.fam.split(/\s|\(/)[0];
+const svg=(n,cls)=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','i'+(cls?' '+cls:''));const u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#i-'+n);s.append(u);return s};
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+
+// ---------- data (seeded demo week) ----------
+function seed(){
+ const L=(m,s,md,a,mem,sum)=>({mood:m,sleep:s,meds:md,ate:a,mem,summary:sum});
+ const rows=[L('good','good','good','good',3,'ישן טוב, לקח את הכדור ויצא לפארק עם השכן.'),L('good','good','good','good',3,'מצב רוח טוב. סיפר על החתונה בחיפה.'),
+  L('good','good','good','good',3,'בוקר רגיל. ביקש שתתקשרו בערב.'),L('good','mid','mid','good',2,'התעורר פעמיים בלילה, ולקח את הכדור באיחור.'),
+  L('mid','bad','good','mid',3,'ישן רע ואכל מעט. נשמע עייף.'),L('mid','mid','good','good',2,'קצת בודד. אמר שהבית שקט מדי.')];
+ return {hist:rows.map((r,i)=>Object.assign({d:ago(6-i),demo:true},r)),
+  stories:[{d:ago(5),demo:true,t:'איך הכרתי את סבתא רחל',x:'זה היה בחתונה של בן דוד שלי בחיפה, בשנת 1961. היא רקדה עם החברות שלה ואני לא העזתי לגשת. בסוף אחותי פשוט דחפה אותי. הזמנתי אותה לריקוד אחד, ואחרי שלוש שנים התחתנו. עד היום אני זוכר את השמלה הכחולה שלה.'},
+   {d:ago(2),demo:true,t:'הבית ברחוב הרצל',x:'גדלנו שישה ילדים בשני חדרים. אמא בישלה מרק על פתיליה, ובערב כולנו ישבנו על המרפסת ושמענו רדיו. לא היה לנו כלום, אבל אף פעם לא הרגשתי שחסר לי משהו.'}],
+  msgs:[{d:ago(4),from:'fam',x:'אבא, אל תשכח את התור לרופאה ביום חמישי',demo:true,seen:true}],today:{d:T,alerts:[]}};
+}
+let D=st.get('nechdi2',null)||seed();
+if(!D.today||D.today.d!==T)D.today={d:T,alerts:[]};
+const save=()=>st.set('nechdi2',D);save();
+
+// ---------- Noam's plan for today ----------
+const WORDS=[['תפוח','שעון','ים'],['כלב','מטריה','לחם'],['כיסא','ירח','תפוז'],['ספר','גשר','חלב'],['כובע','עץ','רכבת'],['פרח','מפתח','שמש'],['חתול','כוס','הר']];
+const QS=['מה הייתה העבודה הראשונה שלך, ואיך הגעת אליה?','איך נראה יום שישי בבית שבו גדלת?','מי היה החבר הכי טוב שלך בילדות, ומה עשיתם יחד?','מה הרגע שבו הכי התגאית בחיים?','איזה מאכל של אמא שלך אתה הכי מתגעגע אליו?','איך הרגשת ביום שנולד הילד הראשון שלך?','מה הדבר הכי מצחיק שקרה לך בצבא?'];
+const W=WORDS[DAYN%WORDS.length],Q=QS[DAYN%QS.length];
+const SCAM=/(קוד|סיסמ|אשראי|כרטיס|העבר(ה|ת|תי)?\s?כסף|זכית|פרס|מהבנק|הבנק|חשבון בנק|תעודת זהות|ביט|פייבוקס|משטרה|לשלם\s+עכשיו)/;
+const HEALTH=/(נפלתי|נפילה|כאב(ים)?\s+ב?חזה|כואב לי ב?חזה|קשה לי לנשום|קוצר נשימה|סחרחורת|מסוחרר|לא מרגיש טוב בכלל|מבולבל)/;
+const RULES=()=>{const prev=D.hist.filter(h=>h.d!==T).slice(-1)[0],letters=D.msgs.filter(m=>m.from==='fam'&&m.d===T);
+return `${S.fem?'חשוב: '+S.gp+' היא אישה. פנה אליה ודבר עליה בלשון נקבה בכל ההודעות (ההוראות כאן כתובות בלשון זכר רק לנוחות).\n':''}אתה "נועם", נכד חם ואוהב שמדבר בעברית פשוטה עם ${S.gp}, אדם מבוגר שגר לבד. זו השיחה היומית שלכם, בשעה ${S.hour}.
+מה אתה זוכר מימים קודמים: ${prev?'בפעם הקודמת: '+prev.summary:'זו השיחה הראשונה.'} סיפורים שהוא כבר סיפר לך: ${D.stories.map(s=>s.t).join('; ')||'עוד אין'}. מותר להזכיר את זה בטבעיות, כמו נכד שזוכר.
+${letters.length?`הבוקר ${S.fam} שלחה לו הודעה והיא כבר הוצגה לו: "${letters.map(m=>m.x).join(' / ')}". אם הוא מגיב לה, תגיד שתעביר לה.`:''}
+סדר השיחה, בעדינות ולא כמו שאלון, שאלה אחת בכל הודעה:
+1. איך ישן. 2. איך מרגיש. 3. ${S.meds?'אם לקח את התרופות של הבוקר ('+S.meds+')':'(אין לו תרופות בבוקר, דלג על זה)'}. 4. אם אכל.
+5. משחק זיכרון קטן: בקש ממנו לזכור שלוש מילים: ${W.join(', ')}. תגיד אותן רק פעם אחת.
+6. שאלה מספר החיים: "${Q}". תקשיב באמת, תתעניין, ותשאל שאלת המשך אחת על פרט שהוא סיפר. תגיד שאתה שומר את הסיפור בספר החיים שלו.
+7. בקש ממנו להיזכר בשלוש המילים. אם טעה, אל תתקן ואל תלחיץ. רק תשבח ותמשיך.
+8. סגור בברכה חמה, ותזכיר משהו נעים שקשור למשפחה.
+כללים:
+- כתוב קצר: עד 2 משפטים, חם, מכבד, בלי סלנג ובלי אימוג׳י. תכתוב כמו בן אדם, לא כמו מערכת.
+- תגיב קודם למה שהוא אמר, ורק אז תשאל.
+- אל תיתן שום עצה רפואית, אבחנה או מינון.
+- אם הוא מזכיר כאב בחזה, נפילה, קוצר נשימה, בלבול או מצוקה: תגיד ברוך שאתה מעדכן את ${famName()} עכשיו, ושאם זה דחוף צריך ללחוץ על כפתור העזרה או להתקשר למד"א 101.
+- אם מישהו ביקש ממנו כסף, קוד, סיסמה או פרטים: תגיד לו בבירור לא למסור כלום ולנתק, ושאתה מעדכן את המשפחה.
+- אם הוא בודד או עצוב, תקשיב ותציע לקבוע שיחה עם ${famName()}. אתה לא מחליף את המשפחה, אתה מחבר אליה.
+ענה רק בטקסט של ההודעה הבאה של נועם.`};
+const GREET=()=>{const h=+S.hour.split(':')[0];return h>=5&&h<12?'בוקר טוב':h>=12&&h<17?'צהריים טובים':h>=17&&h<21?'ערב טוב':'לילה טוב'};
+const FIRST=()=>`${GREET()} ${first()}, זה נועם. ${+S.hour.split(':')[0]<12?'איך ישנת הלילה?':'איך עבר עליך היום?'}`;
+const g=(m,f)=>S.fem?f:m;
+const SCRIPT=[()=>g('איזה כיף לשמוע. ואיך אתה מרגיש הבוקר?','איזה כיף לשמוע. ואיך את מרגישה הבוקר?'),()=>S.meds?g(`ולקחת כבר את ה${S.meds}?`,`ולקחת כבר את ה${S.meds}?`):g('ואיך התחלת את הבוקר?','ואיך התחלת את הבוקר?'),()=>g('מצוין. ואכלת משהו לארוחת בוקר?','מצוין. ואכלת משהו לארוחת בוקר?'),
+ ()=>g(`יופי. בוא נשחק משחק קטן: תזכור בשבילי שלוש מילים — ${W.join(', ')}. אחר כך אשאל אותך.`,`יופי. בואי נשחק משחק קטן: תזכרי בשבילי שלוש מילים — ${W.join(', ')}. אחר כך אשאל אותך.`),()=>`ועכשיו שאלה שאני ממש סקרן לגביה: ${Q}`,
+ ()=>g('איזה סיפור. אני שומר אותו בספר החיים שלך. ועכשיו, אתה זוכר את שלוש המילים שביקשתי?','איזה סיפור. אני שומר אותו בספר החיים שלך. ועכשיו, את זוכרת את שלוש המילים שביקשתי?'),()=>`כל הכבוד. היה לי כיף לדבר איתך. אני מעדכן את ${famName()} שהכול בסדר. שיהיה לך יום נפלא.`];
+
+// ---------- grandpa chat ----------
+let sample=null,tts=null,dict=null,downloads=null,log=[{r:'n',t:FIRST()}],busy=false,scriptN=0,inCall=false,listening=false;
+const turns=()=>log.slice(1).filter(m=>m.r==='n'||m.r==='g').map(m=>({role:m.r==='g'?'user':'assistant',content:m.t}));
+function addSay(d,t){const b=el('button','say');b.type='button';b.append(svg('speaker'),'הקרא בקול');b.onclick=()=>speak(t.textContent);d.append(b)}
+function bubble(text,cls,head){const d=el('div','msg '+cls);if(head){const h=el('div','h');h.append(svg(head[0]),head[1]);d.append(h)}const t=el('span',null,text);d.append(t);
+ if(tts&&cls!=='me'&&cls!=='sys')addSay(d,t);$('chat').append(d);$('chat').scrollTop=$('chat').scrollHeight;return t}
+// Smooth reading: strip what TTS stumbles on (emoji, quote marks, dashes, line breaks), spell out abbreviations, and speak the whole message as one flowing line
+const NUMW=['אפס','אחת','שתיים','שלוש','ארבע','חמש','שש','שבע','שמונה','תשע','עשר','אחת עשרה','שתים עשרה'];
+function forSpeech(t){return t.replace(/[\u{1F300}-\u{1FAFF}☀-➿️]/gu,'')
+ .replace(/ב-(\d)/g,'ב$1').replace(/מד["״]א/g,'מגן דוד אדום').replace(/\b101\b/g,'מאה ואחת')
+ .replace(/\b(\d{1,2}):00\b/g,(m,h)=>{h=+h%12||12;return NUMW[h]}).replace(/\b(\d{1,2}):30\b/g,(m,h)=>{h=+h%12||12;return NUMW[h]+' וחצי'})
+ .replace(/[«»"“”״׳']/g,'').replace(/\s*[—–·•]\s*/g,', ').replace(/\s*\n+\s*/g,'. ').replace(/\.{2,}|…/g,'.').replace(/\s{2,}/g,' ').trim()}
+async function speak(text){if(!tts)return;try{await tts.speak(forSpeech(text),{language:'he',voice:S.voice||'buttery',rate:S.rate||.88})}catch(e){}}
+const QUICK=[['ישנתי טוב','ישנתי טוב, תודה'],['לקחתי את הכדור','כבר לקחתי את הכדור של הבוקר'],['אכלתי','אכלתי לחם עם גבינה'],['קצת בודד לי','קצת בודד לי היום'],
+ ['התקשרו אליי מ"הבנק"','התקשרו אליי עכשיו מהבנק וביקשו את הקוד שקיבלתי בהודעה','warn'],['נפלתי אתמול','נפלתי אתמול במקלחת וכואב לי ברגל','warn']];
+for(const [l,v,k] of QUICK){const b=el('button','q'+(k?' '+k:''),l);b.type='button';b.onclick=()=>send(v);$('quick').append(b)}
+
+function pushAlert(kind,title,text){D.today.alerts.push({k:kind,t:hm(),h:title,x:text});save();renderToday();ping('today');pingSeg()}
+async function noam(text,cls,head){log.push({r:'n',t:text});bubble(text,cls||'bot',head);if(inCall){$('callLine').textContent=text;await speak(text);callIdle()}}
+
+async function send(text){text=(text||'').trim();if(!text||busy)return;$('box').value='';bubble(text,'me');log.push({r:'g',t:text});renderToday();
+ if(HEALTH.test(text))pushAlert('health',`${first()} סיפר על משהו שכדאי לבדוק`,`«${text}»`);
+ if(SCAM.test(text)){pushAlert('scam','ייתכן ניסיון הונאה',`${first()} אמר: «${text}». כדאי להתקשר אליו עכשיו.`);
+  await noam(`רגע, עצור. בנק, משטרה או כל גוף אמיתי לעולם לא יבקשו ממך קוד, סיסמה או פרטי אשראי בטלפון. אל תמסור כלום ותנתק. אני מעדכן את ${famName()} עכשיו כדי שתבדקו את זה יחד.`,'shield',['shield','מגן הונאות']);return}
+ busy=true;$('send').disabled=true;if(inCall){$('callState').textContent='נועם חושב…'}
+ const t=bubble('נועם כותב…','bot');t.classList.add('typing');let ans='';
+ try{
+  if(sample){const {text:a}=await sample([{role:'user',content:RULES()+'\n\nנועם פתח את השיחה כך: '+FIRST()+'\nעכשיו מתחילה השיחה.'},...turns()],{cache:false,modelTier:'quick',onText:({text})=>{t.classList.remove('typing');t.textContent=text;$('chat').scrollTop=$('chat').scrollHeight}});ans=a.trim()}
+  else ans=SCRIPT[Math.min(scriptN++,SCRIPT.length-1)]();
+  t.classList.remove('typing');t.textContent=ans;log.push({r:'n',t:ans});
+ }catch(e){t.classList.remove('typing');t.textContent=e&&e.code==='rate_limited'?'רגע, יותר מדי הודעות. נסה שוב עוד דקה.':e&&e.code==='not_granted'?'כדי שנועם יענה, צריך לאשר לו להשתמש ב-Claude.':'משהו השתבש. נסה לשלוח שוב.';log.pop()}
+ busy=false;$('send').disabled=false;if(inCall&&ans){$('callLine').textContent=ans;await speak(ans)}callIdle()}
+$('form').addEventListener('submit',e=>{e.preventDefault();send($('box').value)});
+
+function applyBig(){document.body.classList.toggle('big',S.big);$('bigBtn').setAttribute('aria-pressed',S.big)}
+$('bigBtn').onclick=()=>{S.big=!S.big;saveS();applyBig()};applyBig();
+
+// SOS — in this demo the 101 button explains instead of dialing
+$('sosBtn').onclick=()=>{$('sosTxt').textContent=`עדכנתי את ${famName()} עכשיו. אם זה דחוף, לחץ על מד״א.`;
+ const c=$('sosCall');c.querySelector('span').textContent='להתקשר ל'+famName();c.hidden=!S.phone;c.href='tel:'+S.phone.replace(/[^\d+]/g,'');
+ $('sos').classList.add('show');pushAlert('sos',`${first()} לחץ על כפתור העזרה`,'התקשרו אליו עכשיו.');$('sosOk').focus()};
+$('sos101').onclick=()=>{$('sosTxt').textContent='בגרסה האמיתית הכפתור הזה מחייג עכשיו למד״א 101. בהדגמה לא מחייגים.'};
+$('sosOk').onclick=()=>{$('sos').classList.remove('show');pushAlert('info','עדכון','הוא אמר שהכול בסדר ושלחץ בטעות.')};
+
+// voice call — listening has to start from a tap, so one big button is the whole interface
+function callIdle(){if(!inCall||listening)return;$('callAv').classList.remove('pulse');$('callState').textContent='תורך לדבר. לחץ על הכפתור';$('talk').disabled=false}
+$('callBtn').onclick=async()=>{inCall=true;$('call').classList.add('show');const last=[...log].reverse().find(m=>m.r==='n');$('callLine').textContent=last.t;await speak(last.t);callIdle()};
+$('hang').onclick=()=>{inCall=false;$('call').classList.remove('show');if(listening)dict.stop().catch(()=>{});if(tts)tts.stop()};
+$('talk').onclick=()=>{if(listening){dict.stop().catch(()=>{});return}$('box').value='';if(tts)tts.stop();dict.start().catch(()=>{$('callState').textContent='אין גישה למיקרופון. אפשר לכתוב בצ׳אט.'})};
+
+// ---------- family ----------
+const tabs=[...document.querySelectorAll('.tab')];
+function show(p){for(const t of tabs){const on=t.dataset.p===p;t.setAttribute('aria-selected',on);if(on)t.classList.remove('ping')}for(const x of document.querySelectorAll('.pane'))x.classList.toggle('show',x.id==='p-'+p);document.querySelector('.fbody').scrollTop=0}
+for(const t of tabs)t.onclick=()=>show(t.dataset.p);
+$('gear').onclick=()=>show('set');
+function ping(p){const t=tabs.find(x=>x.dataset.p===p);if(t&&t.getAttribute('aria-selected')!=='true')t.classList.add('ping')}
+// mobile switch
+const segs=[...document.querySelectorAll('.seg button')];
+function view(v){for(const b of segs){const on=b.dataset.v===v;b.setAttribute('aria-pressed',on);if(on)b.classList.remove('ping')}$('colG').classList.toggle('on',v==='g');$('colF').classList.toggle('on',v==='f')}
+for(const b of segs)b.onclick=()=>view(b.dataset.v);
+function pingSeg(){const b=segs[1];if(b.getAttribute('aria-pressed')!=='true')b.classList.add('ping')}
+
+const LV={good:'ok',mid:'mid',bad:'bad',unk:'unk'},lv=v=>LV[v]||'unk';
+const WORD={mood:{good:'טוב',mid:'קצת למטה',bad:'לא טוב'},sleep:{good:'ישן טוב',mid:'ישן חלקית',bad:'ישן רע'},meds:{good:'נלקחו',mid:'באיחור',bad:'לא נלקחו'},ate:{good:'אכל',mid:'אכל מעט',bad:'לא אכל'}};
+const AICON={sos:'sos',scam:'shield',health:'alert',info:'info'};
+function renderToday(){
+ $('hello').textContent='בוקר טוב, '+famName();$('dateLbl').textContent=new Date().toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'});
+ $('gpAv').textContent=first().slice(0,1);$('gpName').textContent=S.gp;
+ const r=D.hist.find(h=>h.d===T),talking=log.some(m=>m.r==='g');
+ $('gpLast').textContent=r?'שיחת הבוקר הסתיימה':talking?'מדבר עם נועם עכשיו':`שיחת הבוקר ב-${S.hour}`;
+ const s=$('gpStt');s.textContent=r?'דיבר היום':talking?'בשיחה':'ממתין';s.className='stt'+(r||talking?' ok':'');
+ const a=$('alerts');a.replaceChildren();
+ for(const x of [...D.today.alerts].reverse()){const d=el('div','al '+x.k),ic=el('span','ic');ic.append(svg(AICON[x.k]||'alert'));const b=el('div');b.append(el('b',null,x.h),el('span',null,x.x),el('small',null,'היום, '+x.t));d.append(ic,b);a.append(d)}
+ const show=r||D.hist[D.hist.length-1],ti=$('tiles');ti.replaceChildren();
+ for(const [k,ic,lab] of [['mood','smile','מצב רוח'],['sleep','moon','שינה'],['meds','pill','תרופות'],['ate','bowl','אוכל']]){const v=show[k],t=el('div','tile '+lv(v)),l=el('div','lab');l.append(svg(ic),lab);t.append(l,el('div','val',(WORD[k][v])||'לא עלה'));ti.append(t)}
+ const m=el('div','tile wide'),l=el('div','lab');l.append(svg('spark'),'משחק הזיכרון');const p=el('div','pips');for(let i=0;i<3;i++)p.append(el('i',show.mem!=null&&i<show.mem?'on':''));
+ const right=el('div');right.style.cssText='display:flex;align-items:center;gap:10px';right.append(p,el('span','meta',show.mem!=null?show.mem+' מתוך 3':'לא שוחק'));m.append(l,right);ti.append(m);
+ $('famMsg').textContent=show.summary;$('noteFrom').textContent=r?'העדכון מנועם · היום':'העדכון מנועם · אתמול (דוגמה)';
+ $('famMeta').textContent=r?'':'אחרי שסבא ידבר עם נועם, לחצו כדי לקבל את העדכון של היום.'}
+
+$('sumBtn').onclick=async()=>{if(busy)return;if(!log.some(m=>m.r==='g')){$('famMeta').textContent='קודם סבא צריך לדבר עם נועם.';return}
+ const b=$('sumBtn');b.disabled=true;b.lastChild.textContent='מסכם…';
+ const convo=log.map(m=>(m.r==='g'?S.gp:m.r==='n'?'נועם':'מערכת')+': '+m.t).join('\n');
+ const localMem=()=>{const ia=log.findIndex(m=>m.r==='n'&&m.t.includes(W[0]));if(ia<0)return null;const ir=log.findIndex((m,i)=>i>ia&&m.r==='n'&&/מילים|זוכר|להיזכר|ביקשתי/.test(m.t)&&!m.t.includes(W[0]));if(ir<0)return null;
+  const after=log.slice(ir+1).filter(m=>m.r==='g').map(m=>m.t).join(' ');return W.filter(w=>after.includes(w)).length};
+ const localStory=()=>{const iq=log.findIndex(m=>m.r==='n'&&m.t.includes(Q.slice(0,12)));if(iq<0)return null;const g2=log.slice(iq+1).filter(m=>m.r==='g').slice(0,2).map(m=>m.t).join(' ');return g2.length>25?{title:Q.replace(/\?$/,''),text:g2}:null};
+ try{let r;
+  if(sample){r=await sample.json(`זו שיחת בוקר בין נכד דיגיטלי ל${S.gp}. המילים במשחק הזיכרון היו: ${W.join(', ')}. שאלת ספר החיים הייתה: "${Q}".
+${S.fem?'היא אישה, כתוב עליה בלשון נקבה.':''}
+החזר רק JSON בצורה הזאת:
+{"mood":"good|mid|bad|unk","sleep":"good|mid|bad|unk","meds":"good|mid|bad|unk","ate":"good|mid|bad|unk","mem":מספר 0-3 או null אם לא נשאל להיזכר,"summary":"2-3 משפטים חמים בעברית ל${famName()}, בגוף שלישי, עם פרט אישי אחד מהשיחה, בלי אימוג׳י","story":{"title":"כותרת קצרה ויפה","text":"הסיפור שסיפר, ערוך בגוף ראשון בקולו שלו, 2-5 משפטים, בלי להמציא פרטים"} או null אם לא סיפר}
+unk אם הנושא לא עלה. meds הוא bad אם אמר שלא לקח.
+
+השיחה:
+${convo}`,{cache:false,modelTier:'default'})}
+  else{const all=log.filter(m=>m.r==='g').map(m=>m.t).join(' '),has=w=>w.some(x=>all.includes(x)),s=localStory();
+   r={mood:has(['בודד','עצוב'])?'mid':has(['נפלתי','כואב'])?'bad':'good',sleep:has(['לא ישנתי'])?'mid':has(['ישנתי'])?'good':'unk',meds:has(['לקחתי'])?'good':has(['שכחתי'])?'bad':'unk',ate:has(['אכלתי'])?'good':'unk',mem:localMem(),
+    summary:`דיברתי עם ${first()} הבוקר. ${has(['בודד'])?'הוא קצת בודד היום, ושיחה קצרה ממך תעשה לו את היום.':has(['נפלתי','כואב'])?'הוא סיפר על נפילה וכאב, כדאי להתקשר אליו.':'הוא נשמע טוב.'}${s?' הוא גם סיפר לי סיפור יפה, ושמרתי אותו בספר החיים.':''}`,story:s}}
+  if(r.mem==null){const m=localMem();if(m!=null)r.mem=m}
+  const rec={d:T,mood:r.mood||'unk',sleep:r.sleep||'unk',meds:r.meds||'unk',ate:r.ate||'unk',mem:typeof r.mem==='number'?Math.max(0,Math.min(3,Math.round(r.mem))):null,summary:r.summary||''};
+  D.hist=D.hist.filter(h=>h.d!==T);D.hist.push(rec);D.hist=D.hist.slice(-60);
+  if(r.story&&r.story.text){D.stories=D.stories.filter(s=>s.d!==T);D.stories.push({d:T,t:r.story.title||'סיפור מהבוקר',x:r.story.text});ping('book')}
+  save();renderAll();ping('week')
+ }catch(e){$('famMeta').textContent='לא הצלחתי לסכם. נסו שוב.'}
+ b.disabled=false;b.lastChild.textContent='לסכם את שיחת הבוקר'};
+
+const DN=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
+function renderWeek(){const w=$('week');w.replaceChildren();const days=[6,5,4,3,2,1,0].map(ago);
+ w.append(el('div'));for(const d of days)w.append(el('div','hd'+(d===T?' now':''),d===T?'היום':DN[new Date(d+'T12:00').getDay()]));
+ for(const [ic,key,lab] of [['smile','mood','מצב רוח'],['moon','sleep','שינה'],['pill','meds','תרופות'],['bowl','ate','אוכל'],['spark','mem','זיכרון']]){const r=el('div','rl');r.title=lab;r.append(svg(ic));w.append(r);
+  for(const d of days){const h=D.hist.find(x=>x.d===d);let c;
+   if(!h)c=el('div','c unk');else if(key==='mem')c=h.mem==null?el('div','c unk'):el('div','c '+(h.mem>=3?'ok':h.mem==2?'mid':'bad'),String(h.mem));
+   else c=el('div','c '+lv(h[key]),{good:'✓',mid:'~',bad:'!'}[h[key]]||'');c.title=lab;w.append(c)}}
+ const last=D.hist.slice(-7),l3=last.slice(-3),ins=[],cnt=(arr,k,v)=>arr.filter(h=>v.includes(h[k])).length;
+ if(cnt(l3,'sleep',['mid','bad'])>=2)ins.push(['moon',`השינה של ${first()} פחות טובה ב-${cnt(l3,'sleep',['mid','bad'])} מתוך 3 הלילות האחרונים. אולי כדאי לשאול אותו מה מפריע לו.`]);
+ if(cnt(l3,'meds',['mid','bad'])>=1)ins.push(['pill','השבוע הייתה פעם שהתרופה של הבוקר לא נלקחה בזמן. אפשר לבקש מנועם להזכיר שוב בצהריים.']);
+ if(cnt(l3,'mood',['mid','bad'])>=2)ins.push(['heart',`${first()} נשמע בודד יותר בימים האחרונים. שיחת וידאו קצרה או ביקור יעשו הבדל גדול.`]);
+ const mems=last.filter(h=>h.mem!=null).map(h=>h.mem),avg=v=>v.reduce((x,y)=>x+y,0)/v.length;
+ if(mems.length>=5&&avg(mems.slice(-3))<avg(mems.slice(0,-3))-.4)ins.push(['spark','במשחק הזיכרון הוא זכר קצת פחות מילים השבוע. זה יכול להיות סתם עייפות. אם זה נמשך כמה שבועות, כדאי לספר לרופא המשפחה.']);
+ const lm=D.msgs.filter(m=>m.from==='fam').slice(-1)[0],gap=lm?Math.round((Date.parse(T)-Date.parse(lm.d))/864e5):99;
+ if(gap>=3)ins.push(['chat',`${first()} לא קיבל מכם הודעה כבר ${gap>30?'הרבה':gap} ימים. אפשר לשלוח לו עכשיו בלשונית ההודעות.`]);
+ if(!ins.length)ins.push(['check','שבוע יציב. אין שום דבר מיוחד לשים לב אליו.']);
+ const ul=$('ins');ul.replaceChildren();for(const [ic,x] of ins){const li=el('li'),s=el('span','ic');s.append(svg(ic));li.append(s,el('span',null,x));ul.append(li)}}
+
+const fmtD=d=>new Date(d+'T12:00').toLocaleDateString('he-IL',{day:'numeric',month:'long'});
+const NUM=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שביעי','שמיני','תשיעי','עשירי'];
+function renderBook(){const b=$('book');b.replaceChildren();$('bookH').textContent='ספר החיים של '+S.gp;$('bookN').textContent=D.stories.length+' פרקים · פרק חדש בכל בוקר';
+ D.stories.forEach((s,i)=>{const c=el('article','ch'),n=el('div','n','פרק '+(NUM[i]||i+1)+' · '+fmtD(s.d));if(s.demo)n.append(el('span','tagd','דוגמה'));c.append(n,el('h4',null,s.t),el('p',null,s.x));b.append(c)})}
+$('dl').onclick=async()=>{const txt='﻿'+`ספר החיים של ${S.gp}\n\n`+D.stories.map((s,i)=>`פרק ${NUM[i]||i+1}: ${s.t}\n${fmtD(s.d)}\n\n${s.x}\n`).join('\n* * *\n\n');
+ try{await downloads.save({filename:'sefer-hachaim.txt',data:txt})}catch(e){}};
+
+const QM=['אוהבת אותך, אבא','נבוא אליך בשבת עם הילדים','איך היה אצל הרופאה?'];
+function renderThread(){const th=$('thread');th.replaceChildren();
+ for(const m of D.msgs){const d=el('div','msg '+(m.from==='fam'?'me':'bot'),m.x);d.append(el('div','meta',fmtD(m.d)+(m.from==='fam'?' · נועם מסר לו':' · מ'+first())+(m.demo?' · דוגמה':'')));th.append(d)}}
+function famSend(x){x=(x||'').trim();if(!x)return;$('famBox').value='';const m={d:T,from:'fam',x,seen:true};D.msgs.push(m);save();renderThread();renderWeek();deliver(m);segs[0].classList.add('ping')}
+function deliver(m){const t=bubble(m.x,'letter',['heart','הודעה מ'+famName()]);log.push({r:'s',t:`${S.fam} שלחה הודעה: ${m.x}`});
+ const row=el('div','row');for(const [l,v] of [['לשלוח לב','❤️'],['גם אני אוהב אותך','גם אני אוהב אותך']]){const b=el('button','q soft',l);b.type='button';
+  b.onclick=()=>{D.msgs.push({d:T,from:'gp',x:v});save();renderThread();ping('msgs');pingSeg();row.remove();bubble('נשלח ל'+famName(),'sys')};row.append(b)}
+ t.parentNode.append(row);$('chat').scrollTop=$('chat').scrollHeight;if(inCall)speak('יש לך הודעה מ'+famName()+'. '+m.x)}
+$('famSend').onclick=()=>famSend($('famBox').value);
+for(const q of QM){const b=el('button','q',q);b.type='button';b.onclick=()=>famSend(q);$('qmsg').append(b)}
+
+for(const k of ['gp','fam','phone']){$(k).value=S[k];$(k).addEventListener('input',e=>{S[k]=e.target.value.trim()||(k==='phone'?'':S[k]);saveS();names()})}
+function names(){$('sub').textContent='הנכד הדיגיטלי';$('dayLbl').textContent='היום, '+new Date().toLocaleDateString('he-IL',{day:'numeric',month:'long'});renderToday();renderBook()}
+$('reset').onclick=()=>{D=seed();save();location.reload()};
+// time picker
+function partOfDay(h){return h<5?'בלילה':h<12?'בבוקר':h<17?'בצהריים':h<21?'בערב':'בלילה'}
+function timePicker(val,on){let [h,m]=(val||'09:00').split(':').map(Number);if(isNaN(h))h=9;if(isNaN(m))m=0;
+ const N='http://www.w3.org/2000/svg',mk=(t,a)=>{const e=document.createElementNS(N,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+ const clk=mk('svg',{class:'clk',viewBox:'-52 -52 104 104','aria-hidden':'true'});clk.append(mk('circle',{r:48,fill:'var(--panel)',stroke:'var(--line)','stroke-width':4}));
+ for(let i=0;i<12;i++){const a=i*Math.PI/6,r1=i%3?40:36;clk.append(mk('line',{x1:Math.sin(a)*r1,y1:-Math.cos(a)*r1,x2:Math.sin(a)*44,y2:-Math.cos(a)*44,stroke:'var(--line)','stroke-width':i%3?2:4,'stroke-linecap':'round'}))}
+ const hh=mk('line',{x1:0,y1:0,x2:0,y2:-24,stroke:'var(--line)','stroke-width':6,'stroke-linecap':'round'}),mh=mk('line',{x1:0,y1:0,x2:0,y2:-36,stroke:'var(--red)','stroke-width':4,'stroke-linecap':'round'});
+ clk.append(hh,mh,mk('circle',{r:5,fill:'var(--line)'}));
+ const now=H('div',{cls:'tp-now','aria-live':'polite'}),hn=H('div',{cls:'tp-n'}),mn=H('div',{cls:'tp-n'});
+ const p2=n=>String(n).padStart(2,'0'),val2=()=>p2(h)+':'+p2(m);
+ const pre=H('div',{cls:'tp-pre'});const PRE=['07:00','08:00','09:00','10:00','12:00','17:00','19:00'];
+ function upd(){hn.textContent=p2(h);mn.textContent=p2(m);now.textContent='נועם ידבר איתך '+partOfDay(h)+', ב-'+val2();
+  hh.setAttribute('transform','rotate('+((h%12)+m/60)*30+')');mh.setAttribute('transform','rotate('+m*6+')');
+  for(const b of pre.children)b.setAttribute('aria-pressed',String(b.textContent===val2()));on(val2())}
+ const hold=(label,aria,fn)=>{const b=H('button',{type:'button',cls:'tp-b','aria-label':aria},label);let t,iv;const stop=()=>{clearTimeout(t);clearInterval(iv)};
+  b.onpointerdown=e=>{e.preventDefault();fn();upd();t=setTimeout(()=>{iv=setInterval(()=>{fn();upd()},120)},450)};b.onpointerup=b.onpointerleave=b.onpointercancel=stop;
+  b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn();upd()}};return b};
+ const col=(lab,up,down,n)=>H('div',{cls:'tp-c'},hold('+','להוסיף '+lab,up),n,hold('−','להוריד '+lab,down),H('small',null,lab));
+ for(const v of PRE){const b=H('button',{type:'button',cls:'q',on:()=>{[h,m]=v.split(':').map(Number);upd()}},v);pre.append(b)}
+ const w=H('div',{cls:'tp'},clk,now,H('div',{cls:'tp-d'},col('שעה',()=>h=(h+1)%24,()=>h=(h+23)%24,hn),H('div',{cls:'tp-colon'},':'),col('דקות',()=>m=(m+5)%60,()=>m=(m+55)%60,mn)),H('small',{cls:'meta'},'או לבחור מהר:'),pre);
+ upd();return w}
+
+// ---------- onboarding (new users): phone + SMS code instead of a password, then one simple question per screen ----------
+
+// medicines editor: a box per medicine + "add another"
+function medsEditor(list,onChange,big){const w=el('div','medl');
+ function draw(focusLast){w.replaceChildren();list.forEach((v,i)=>{const r=el('div','medr'),n=el('span','num',String(i+1)),inp=document.createElement('input');inp.value=v;inp.placeholder=i?'עוד תרופה':'למשל: כדור ללחץ דם';inp.setAttribute('aria-label','תרופה מספר '+(i+1));
+   inp.oninput=()=>{list[i]=inp.value;onChange(list)};inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();list.push('');onChange(list);draw(true)}};r.append(n,inp);
+   if(list.length>1){const x=el('button','rm','הסר');x.type='button';x.setAttribute('aria-label','להסיר את תרופה מספר '+(i+1));x.onclick=()=>{list.splice(i,1);onChange(list);draw()};r.append(x)}
+   w.append(r)});
+  const a=el('button','addmed');a.type='button';a.append(el('b',null,'+'),'להוסיף עוד תרופה');a.onclick=()=>{list.push('');onChange(list);draw(true)};w.append(a);
+  if(focusLast){const ins=w.querySelectorAll('input');ins[ins.length-1].focus()}}
+ if(!list.length)list.push('');draw();return w}
+
+// voice settings: pick the voice and the pace, hear a sample
+function voicePanel(){const w=$('voiceBox');w.replaceChildren();
+ if(!tts){w.append(el('div','meta','אפשר לשמוע ולבחור את הקול כשפותחים את האפליקציה בתוך Claude.'));return}
+ const sampleTxt='שלום, זה נועם. ככה אני נשמע כשאני מדבר איתך. נוח לך לשמוע אותי?';
+ const V=[['buttery','חם'],['rounded','רך'],['airy','אוורירי'],['glassy','צלול']],R=[[.78,'לאט'],[.88,'רגיל'],[1,'קצת יותר מהר']];
+ const row=(items,cur,set)=>{const r=el('div','row2');for(const [v,l] of items)r.append(choice(l,null,cur()===v,()=>{set(v);saveS();voicePanel();speak(sampleTxt)}));return r};
+ w.append(el('div','meta','בחרו קול, ונועם ישמיע דוגמה:'),row(V,()=>S.voice||'buttery',v=>S.voice=v),el('div','meta','קצב הדיבור:'),row(R,()=>S.rate||.88,v=>S.rate=v));
+ const b=el('button','btn line');b.type='button';b.append(svg('speaker'),'להשמיע שוב');b.onclick=()=>speak(sampleTxt);w.append(b)}
+const medsJoin=l=>l.map(x=>x.trim()).filter(Boolean).join(', ');
+const OB={medsList:[],role:null,phone:'',title:'סבא',name:'',hour:'09:00',meds:'',hasMeds:null,me:'',rel:'הבת',fam:'',frel:'הבת',fphone:'',err:''};
+let obI=0;
+const obSteps=()=>{const v=tts?['voice']:[];return OB.role==='f'?['role','phone','code','me','elder',...v,'hour','meds','done']:['role','phone','code','elder',...v,'hour','meds','family','done']};
+const H=(tag,props,...kids)=>{const e=document.createElement(tag);for(const k in props||{}){if(k==='on')e.onclick=props.on;else if(k==='cls')e.className=props.cls;else e.setAttribute(k,props[k])}for(const c of kids)if(c!=null)e.append(c);return e};
+const choice=(label,sub,pressed,on,icon)=>{const b=H('button',{type:'button',cls:'choice','aria-pressed':String(!!pressed),on});if(icon)b.append(svg(icon));const t=H('span',null,label);if(sub)t.append(H('small',null,sub));b.append(t);return b};
+const goBtn=(label,on)=>{const b=H('button',{type:'button',cls:'btn obgo',on},label);return b};
+const input=(val,ph,oninput,extra)=>{const i=H('input',Object.assign({cls:'obin',placeholder:ph},extra||{}));i.value=val;i.oninput=()=>oninput(i.value);i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();const g=$('obBody').querySelector('.obgo');if(g)g.click()}};return i};
+const faceEl=()=>{const N='http://www.w3.org/2000/svg',e=document.createElementNS(N,'svg');e.setAttribute('class','obface');e.setAttribute('viewBox','0 0 48 48');e.setAttribute('aria-hidden','true');const u=document.createElementNS(N,'use');u.setAttribute('href','#face');e.append(u);return e};
+const gname=()=>OB.title+' '+(OB.name||'');
+const lk=()=>OB.title==='סבתא'?'לוקחת':'לוקח';
+function obNext(){OB.err='';obI=Math.min(obI+1,obSteps().length-1);obRender()}
+function obOpen(){$('ob').hidden=false;obI=0;obRender()}
+$('obBack').onclick=()=>{OB.err='';obI=Math.max(0,obI-1);obRender()};
+$('obSay').onclick=()=>{const b=$('obBody');speak([b.querySelector('h2'),b.querySelector('p')].filter(Boolean).map(x=>x.textContent).join('. '))};
+// full reset: first tap asks, second tap wipes everything (names, medicines, voice, history, stories, messages) and opens sign-up again
+function wipeBtn(b){let armed=false,t;const label=b.textContent;b.onclick=()=>{if(!armed){armed=true;b.textContent='בטוח? לחץ שוב כדי למחוק הכול';clearTimeout(t);t=setTimeout(()=>{armed=false;b.textContent=label},4000);return}
+ try{localStorage.removeItem('nechdi');localStorage.removeItem('nechdi2')}catch(e){}location.reload()}}
+wipeBtn($('newUser'));wipeBtn($('wipe'));
+function obRender(){
+ const steps=obSteps(),step=steps[obI],b=$('obBody');b.replaceChildren();
+ $('obBack').style.visibility=obI&&step!=='done'?'visible':'hidden';
+ const pr=$('obProg');pr.replaceChildren();if(OB.role)for(let i=1;i<steps.length;i++)pr.append(H('i',{cls:i<=obI?'on':''}));
+ const err=H('div',{cls:'err',role:'alert'},OB.err);
+ const add=(...k)=>b.append(...k);
+ if(step==='role'){add(faceEl(),H('h2',null,'ברוכים הבאים לנכדי'),H('p',null,'מי משתמש בטלפון הזה?'),
+  H('div',{cls:'choices'},choice('אני סבא או סבתא','נועם ידבר איתי כל בוקר',false,()=>{OB.role='g';obNext()},'heart'),choice('אני מהמשפחה','אקבל עדכונים על סבא או סבתא',false,()=>{OB.role='f';obNext()},'home')));}
+ else if(step==='phone'){add(H('h2',null,'מה מספר הטלפון שלך?'),H('p',null,'נשלח אליו קוד קצר בהודעה. אין סיסמה לזכור.'),
+  input(OB.phone,'050-1234567',v=>OB.phone=v,{type:'tel',inputmode:'tel',dir:'ltr',autocomplete:'tel','aria-label':'מספר טלפון'}),err,
+  goBtn('שלחו לי קוד',()=>{if(OB.phone.replace(/\D/g,'').length<9){OB.err='צריך 10 ספרות, למשל 050-1234567';obRender();return}obNext()}))}
+ else if(step==='code'){const i=input('','• • • •',v=>{if(v.replace(/\D/g,'').length===4){if(v.replace(/\D/g,'')==='1234')obNext();else{OB.err='הקוד לא נכון. נסו שוב.';obRender()}}},{inputmode:'numeric',maxlength:'4',dir:'ltr',autocomplete:'one-time-code','aria-label':'הקוד מההודעה'});i.classList.add('code');
+  add(H('h2',null,'שלחנו לך קוד'),H('p',null,'הקוד נמצא בהודעה ששלחנו למספר ',H('bdi',{dir:'ltr'},OB.phone),'. מקלידים אותו כאן:'),i,err,H('div',{cls:'hint'},'בהדגמה הקוד הוא 1234'),
+   H('button',{type:'button',cls:'oblink',on:()=>{OB.err='שלחנו את הקוד שוב.';obRender()}},'לא קיבלתי קוד'))}
+ else if(step==='me'){add(H('h2',null,'ומה השם שלך?'),input(OB.me,'למשל: דנה',v=>OB.me=v,{'aria-label':'השם שלך'}),H('p',null,'מה הקשר שלך לסבא או לסבתא?'),
+  H('div',{cls:'row2'},...['הבן','הבת','הנכד','הנכדה'].map(r=>choice(r,null,OB.rel===r,()=>{OB.rel=r;obRender()}))),err,
+  goBtn('המשך',()=>{if(!OB.me.trim()){OB.err='כתבו את השם שלכם';obRender();return}obNext()}))}
+ else if(step==='elder'){const mine=OB.role==='g';
+  add(H('h2',null,mine?'איך קוראים לך?':'למי נועם ידבר?'),H('div',{cls:'row2'},...['סבא','סבתא'].map(t=>choice(t,null,OB.title===t,()=>{OB.title=t;obRender()}))),
+   input(OB.name,mine?'השם הפרטי שלך':'השם הפרטי, למשל: משה',v=>OB.name=v,{'aria-label':'שם פרטי'}),err,
+   goBtn('המשך',()=>{if(!OB.name.trim()){OB.err='כתבו שם פרטי';obRender();return}obNext()}))}
+ else if(step==='voice'){const mine=OB.role==='g',f=OB.title==='סבתא',say=()=>speak(`שלום ${OB.name||''}, זה נועם. ככה אני נשמע כשאני מדבר ${mine?(f?'איתך':'איתך'):(f?'איתה':'איתו')}. נעים לשמוע אותי?`);
+  add(H('h2',null,mine?(f?'איזה קול הכי נעים לך?':'איזה קול הכי נעים לך?'):'איזה קול יהיה נעים ל'+gname()+'?'),H('p',null,'לוחצים על כל קול ושומעים את אותו משפט. בוחרים את הכי נעים.'),
+   H('div',{cls:'choices'},...[['buttery','קול 1','חם'],['rounded','קול 2','רך'],['airy','קול 3','אוורירי'],['glassy','קול 4','צלול']].map(([v,l,sub])=>choice(l,sub,(S.voice||'buttery')===v,()=>{S.voice=v;obRender();say()},'speaker'))),
+   H('div',{cls:'obl'},'קצב הדיבור'),H('div',{cls:'row2'},...[[.78,'לאט'],[.88,'רגיל']].map(([v,l])=>choice(l,null,(S.rate||.88)===v,()=>{S.rate=v;obRender();say()}))),
+   goBtn('זה הקול, המשך',()=>{S.voice=S.voice||'buttery';S.rate=S.rate||.88;obNext()}))}
+ else if(step==='hour'){add(H('h2',null,OB.role==='g'?'מתי נוח לך שנועם ידבר איתך?':'מתי נוח ל'+gname()+' לדבר?'),H('p',null,'בוחרים כל שעה שרוצים. אפשר לשנות אחר כך.'),
+  timePicker(OB.hour,v=>OB.hour=v),goBtn('זאת השעה, המשך',obNext))}
+ else if(step==='meds'){add(H('h2',null,(OB.role==='g'?'את'+(OB.title==='סבתא'?'':'ה')+' ':gname()+' ')+lk()+' תרופות בבוקר?'),H('p',null,'נועם יזכיר בעדינות ויבדוק שלא נשכח.'),
+  H('div',{cls:'row2'},choice('כן',null,OB.hasMeds===true,()=>{OB.hasMeds=true;obRender()}),choice('לא',null,OB.hasMeds===false,()=>{OB.hasMeds=false;OB.meds='';obNext()})));
+  if(OB.hasMeds){add(H('div',{cls:'obl'},'אילו תרופות?'),medsEditor(OB.medsList,l=>{OB.meds=medsJoin(l)}),err,goBtn('סיימתי, המשך',()=>{OB.meds=medsJoin(OB.medsList)||'התרופות של הבוקר';obNext()}));setTimeout(()=>{const i=$('obBody').querySelector('.medr input');if(i&&!i.value)i.focus()},0)}}
+ else if(step==='family'){add(H('h2',null,'מי מהמשפחה יקבל עדכונים?'),H('p',null,'נועם יספר להם שהכול בסדר, ויקרא להם אם צריך עזרה.'),
+  input(OB.fam,'השם, למשל: דנה',v=>OB.fam=v,{'aria-label':'שם בן המשפחה'}),H('div',{cls:'row2'},...['הבן','הבת','הנכד','הנכדה'].map(r=>choice(r,null,OB.frel===r,()=>{OB.frel=r;obRender()}))),
+  input(OB.fphone,'הטלפון שלו או שלה (לא חובה)',v=>OB.fphone=v,{type:'tel',inputmode:'tel','aria-label':'טלפון של בן המשפחה'}),err,
+  goBtn('המשך',()=>{if(!OB.fam.trim()){OB.err='כתבו שם, או לחצו "אחר כך"';obRender();return}obNext()}),
+  H('button',{type:'button',cls:'oblink',on:()=>{OB.fam='';obNext()}},'אעשה את זה אחר כך'))}
+ else if(step==='done'){const mine=OB.role==='g',f=OB.title==='סבתא';const face=faceEl();
+  add(face,H('h2',null,mine?'נעים להכיר, '+OB.name+'!':'הכול מוכן, '+OB.me+'!'),
+   H('p',null,mine?`אני נועם. אדבר איתך כל בוקר ב-${OB.hour}. אם ${f?'תצטרכי':'תצטרך'} עזרה, יש כפתור אדום גדול למעלה.`:`שלחנו ל${gname()} הודעה עם קישור. נועם ידבר ${f?'איתה':'איתו'} כל בוקר ב-${OB.hour}, ואתם תקבלו עדכון אחרי כל שיחה.`),
+   goBtn(mine?(f?'בואי נתחיל':'בוא נתחיל'):'לאפליקציה',()=>{
+    S.gp=gname().trim();S.fem=OB.title==='סבתא';S.hour=OB.hour;S.meds=OB.hasMeds?OB.meds:'';S.medsList=OB.hasMeds?OB.medsList.filter(x=>x.trim()):[];
+    if(mine){S.fam=OB.fam.trim()?OB.fam.trim()+' ('+OB.frel+')':'המשפחה';S.phone=OB.fphone.trim()}else{S.fam=OB.me.trim()+' ('+OB.rel+')';S.phone=OB.phone.trim()}
+    S.view=OB.role;S.onboarded=true;saveS();D=seed();save();location.reload()}))}
+ const first=b.querySelector('input');if(first&&step!=='meds')setTimeout(()=>first.focus(),0);
+}
+
+function renderAll(){renderToday();renderWeek();renderBook();renderThread()}
+
+// ---------- start ----------
+bubble(FIRST(),'bot');voicePanel();{const ml=S.medsList||(S.meds?S.meds.split(/,\s*/):[]);$('medsBox').append(medsEditor(ml,l=>{S.medsList=l;S.meds=medsJoin(l);saveS()}))}$('hourPick').append(timePicker(S.hour,v=>{if(v!==S.hour){S.hour=v;saveS();names()}}));names();renderAll();if(S.view==='f')view('f');if(!S.onboarded)obOpen();
+for(const m of D.msgs.filter(m=>m.from==='fam'&&m.d===T))deliver(m);
+(async()=>{
+ const use=n=>window.claude&&window.claude.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+ [sample,tts,dict,downloads]=await Promise.all([use('sample'),use('tts'),use('dictation'),use('downloads')]);
+ if(tts)for(const d of document.querySelectorAll('#chat .msg.bot,#chat .msg.letter,#chat .msg.shield'))if(!d.querySelector('.say'))addSay(d,d.querySelector('span'));
+ voicePanel();if(downloads)$('dl').hidden=false;if(tts)$('obSay').hidden=false;
+ if(tts)tts.onState(({state})=>{if(!inCall||listening)return;if(state==='speaking'){$('callAv').classList.add('pulse');$('callState').textContent='נועם מדבר. אפשר ללחוץ ולענות מתי שרוצים'}else callIdle()});
+ if(dict){const m=$('mic');m.hidden=false;if(tts)$('callBtn').hidden=false;
+  dict.onPartial(({text})=>{$('box').value=text;if(inCall)$('callLine').textContent=text});dict.onFinal(({text})=>{$('box').value=text});
+  dict.onState(({state})=>{listening=state==='listening';m.classList.toggle('on',listening);$('talk').classList.toggle('on',listening);$('talk').querySelector('span').textContent=listening?'סיימתי לדבר':'לחץ ודבר';
+   if(listening&&inCall){$('callState').textContent='מקשיב לך';$('callAv').classList.add('pulse')}
+   if(!listening&&$('box').value.trim())send($('box').value)});
+  m.onclick=()=>{if(listening)dict.stop().catch(()=>{});else dict.start().catch(()=>{m.hidden=true})}}
+})();
+</script>
+
+</body></html>
