@@ -302,7 +302,7 @@ body.big #box{font-size:24px}
 @media (max-width:420px){.gtab{font-size:16px;gap:4px}.gtab svg.i{width:20px;height:20px}.tab{font-size:12px}.tab svg.i{padding:3px 8px;width:38px}}
 /* keep the conversation visible: in the real app the demo-only quick replies (scam call, fall) are hidden, and short screens show one row of quick replies */
 body.app .q.warn{display:none}
-.callbar{padding:11px;font-size:20px}
+.callbar{display:none!important}
 .gtabs{padding:6px 10px}
 @media (max-height:880px){.quick .q:nth-child(n+3){display:none}}
 #chat{min-height:120px}
@@ -321,9 +321,12 @@ body.app .device{height:calc(100dvh - 100px);min-height:560px}
  body.app .modebar button{min-height:38px;font-size:14px}
  body.app .device{height:calc(100dvh - 50px);min-height:0;border-radius:0;border:0;box-shadow:none}
  body.app.nobar .device{height:100dvh}}
-body.app.nobar{padding-top:max(20px,env(safe-area-inset-top,0px))}
-body.app.nobar .device{height:calc(100dvh - 40px)}
-@media (max-width:900px){body.app.nobar{padding-top:env(safe-area-inset-top,0px)}body.app.nobar .device{height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}}
+/* the real app: the screen IS the window, on every size. No frame, no background around it */
+body.app.nobar{padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);background:var(--panel)}
+body.app.nobar .stage{display:block}
+body.app.nobar .col{max-width:none}
+body.app.nobar .device{height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:0;border:0;border-radius:0;box-shadow:none}
+@media (min-width:760px){body.app.nobar #chat,body.app.nobar .gscroll,body.app.nobar .fbody,body.app.nobar .quick,body.app.nobar .gbar,body.app.nobar .gtabs,body.app.nobar .gtop,body.app.nobar .ftop{padding-inline:max(16px,calc((100% - 760px)/2))}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1045,7 +1048,7 @@ ensureMeds();save();tick(true);setInterval(()=>tick(false),20000);
   dict.onState(({state})=>{listening=state==='listening';m.classList.toggle('on',listening);$('talk').classList.toggle('on',listening);$('talk').querySelector('span').textContent=listening?'סיימתי לדבר':'לחץ ודבר';
    if(listening&&inCall){$('callState').textContent='מקשיב לך';$('callAv').classList.add('pulse')}
    if(!listening&&$('box').value.trim())send($('box').value)});
-  m.onclick=()=>{if(listening)dict.stop().catch(()=>{});else dict.start().catch(()=>{m.hidden=true})}}
+  m.onclick=()=>{if(tts){$('callBtn').onclick();return}if(listening)dict.stop().catch(()=>{});else dict.start().catch(()=>{m.hidden=true})}}
 })();
 </script>
 
